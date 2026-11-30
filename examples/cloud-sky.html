@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloud sky — background style example</title>
+<title>Cloud sky | background style example</title>
 <meta name="description" content="Self-contained HTML example of the cloud sky background style: pure CSS, no images, no build step. From DESIGN-KEYWORDS.md.">
 <!--
   Cloud sky  ·  background style 14/22
@@ -16,6 +16,9 @@
 :root{
   --ink:#0b1220; --paper:#ffffff; --paper-2:#f7f8fa; --slate:#5b6478; --line:#e4e7ee;
   --navy:#0b1f33; --navy-2:#071018; --teal:#17b8a6; --amber:#f5a524;
+  /* text-safe variants: #17b8a6 on white is 2.49:1, so any teal *text*
+     uses --teal-ink (6.39:1 on paper) and amber text uses --amber-ink. */
+  --teal-ink:#0a6b60; --amber-ink:#8a5a06; --on-dark:#eaf4ff;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --maxw:1180px;
@@ -39,8 +42,7 @@ p{margin:0 0 18px}
   -webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
 .brand{font:700 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
   text-decoration:none;color:#eaf3ff;display:flex;align-items:center;gap:10px}
-.brand i{width:10px;height:10px;border-radius:3px;background:var(--amber);display:block;
-  box-shadow:0 0 0 3px rgba(245,165,36,.22)}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--amber);display:block}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{font:600 13.5px/1 var(--sans);text-decoration:none;color:#cfe0ee;
   padding:9px 13px;border-radius:999px;transition:background .16s,color .16s}
@@ -54,16 +56,13 @@ p{margin:0 0 18px}
   background:linear-gradient(180deg,#08131f,#0d1b2c 62%,#0b1220);color:#eaf4ff}
 .hero-inner{position:relative;z-index:3;max-width:900px;
   padding:clamp(56px,9vw,104px) clamp(20px,5vw,40px) clamp(52px,7vw,84px)}
-.eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
-  color:var(--teal);margin:0 0 22px;display:flex;gap:10px;justify-content:center;align-items:center}
-.eyebrow s{text-decoration:none;opacity:.5;color:inherit}
 h1{font-size:clamp(33px,6vw,72px);font-weight:800;margin:0 0 20px}
 .lede{font-size:clamp(16px,1.7vw,19.5px);max-width:58ch;margin:0 auto 30px;color:rgba(233,244,255,.86)}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
 .btn{display:inline-block;background:var(--amber);color:#1e1500;font:700 15px/1 var(--sans);
-  text-decoration:none;padding:15px 28px;border-radius:999px;
-  box-shadow:0 8px 22px rgba(245,165,36,.28);transition:transform .16s,box-shadow .16s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,165,36,.36)}
+  text-decoration:none;padding:15px 28px;border-radius:999px;border:1px solid #d98f10;
+  box-shadow:0 1px 2px rgba(6,14,24,.32);transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(6,14,24,.32)}
 .btn.ghost{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(233,244,255,.5)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
 .spec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
@@ -74,7 +73,6 @@ h1{font-size:clamp(33px,6vw,72px);font-weight:800;margin:0 0 20px}
 .bg{position:absolute;inset:0;z-index:0}
 .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
 .hero.dark-text{background:linear-gradient(180deg,#f4f7fb,#e9eef6);color:var(--ink)}
-.hero.dark-text .eyebrow{color:#0d7a6c}
 .hero.dark-text .lede{color:rgba(11,18,32,.74)}
 .hero.dark-text .spec span{border-color:rgba(11,18,32,.2);color:rgba(11,18,32,.7);background:rgba(255,255,255,.5)}
 .hero.dark-text .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(11,18,32,.45)}
@@ -89,19 +87,19 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
 /* ---- split hero: copy on the left, the effect on the right ---- */
 .hero.split .hero-inner{max-width:660px;text-align:left;justify-self:start;
   padding-left:clamp(20px,5vw,56px);padding-right:clamp(16px,3vw,32px)}
-.hero.split .eyebrow,.hero.split .actions,.hero.split .spec{justify-content:flex-start}
+.hero.split .actions,.hero.split .spec{justify-content:flex-start}
 .hero.split .lede{margin-left:0}
 .stage-r{position:absolute;inset:0 0 0 46%}
 .hero.bottom-copy .hero-inner{align-self:end;justify-self:start;text-align:left;max-width:660px;
   padding:0 clamp(20px,5vw,56px) clamp(46px,7vw,74px)}
-.hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:flex-start}
+.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:flex-start}
 .hero.bottom-copy .lede{margin-left:0}
 @media (max-width:900px){
   .stage-r{inset:0;opacity:.42}
   .hero.split .hero-inner,.hero.bottom-copy .hero-inner{text-align:center;justify-self:stretch;
     max-width:none;padding-left:20px;padding-right:20px}
-  .hero.split .eyebrow,.hero.split .actions,.hero.split .spec,
-  .hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:center}
+  .hero.split .actions,.hero.split .spec,
+  .hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:center}
   .hero.split .lede,.hero.bottom-copy .lede{margin-left:auto}
   .ctl,.counter{left:50% !important;transform:translateX(-50%) !important}
 }
@@ -111,14 +109,15 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,64px)}
 .aside{position:sticky;top:96px;align-self:start}
 .aside h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
-.aside .kicker{font:600 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
-  color:var(--teal);margin:0 0 14px}
+.aside .meta{font:500 13.5px/1.5 var(--sans);color:var(--slate);margin:-4px 0 16px}
+.aside .meta b{color:var(--ink);font-weight:650}
 .prose h3{font-size:17px;margin:34px 0 10px}
 .prose h3:first-child{margin-top:0}
 .prose p{color:var(--slate);margin:0 0 16px}
 .prose strong{color:var(--ink)}
-.note{border-left:3px solid var(--teal);background:var(--paper-2);border-radius:0 10px 10px 0;
-  padding:14px 18px;color:var(--slate);font-size:15.5px;margin:0 0 18px}
+.note{border:1px solid var(--line);border-left:1px solid rgba(10,107,96,.45);
+  background:var(--paper-2);border-radius:10px;
+  padding:16px 20px;color:var(--slate);font-size:15.5px;margin:0 0 18px}
 .note b{color:var(--ink)}
 .checks{list-style:none;padding:0;margin:0 0 18px}
 .checks li{position:relative;padding:0 0 0 30px;margin:0 0 11px;color:var(--slate);font-size:15.5px}
@@ -154,13 +153,13 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
 .pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;
   padding:16px 20px;max-width:340px;flex:1 1 240px;background:var(--paper);transition:border-color .16s,transform .16s}
 .pager a:hover{border-color:var(--teal);transform:translateY(-2px)}
-.pager small{display:block;font:600 11px/1 var(--mono);letter-spacing:.16em;
+.pager small{display:block;font:600 12px/1 var(--mono);letter-spacing:.1em;
   text-transform:uppercase;color:var(--slate);margin-bottom:7px}
 .pager strong{font-size:16.5px}
 .pager .next{text-align:right}
 .site-foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,40px) 56px;
   text-align:center;color:var(--slate);font-size:13.5px}
-.site-foot a{color:var(--teal)}
+.site-foot a{color:var(--teal-ink)}
 .site-foot .dots-line{display:block;margin-bottom:14px;color:#cfd6e0;letter-spacing:.5em}
 
 @media (max-width:860px){
@@ -211,7 +210,6 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
   <section class="hero dark-text">
     <div class="bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <p class="eyebrow">Background Style <s>/</s> 14 of 22</p>
       <h1>Room to think</h1>
       <p class="lede">Sky is the cheapest way to buy space: a large soft field behind short type makes a page feel bigger than it is.</p>
       <p class="actions"><a class="btn" href="#code">Copy the code</a><a class="btn ghost" href="index.html">All examples</a></p>
@@ -222,8 +220,8 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
   <section class="content" id="content">
     <div class="split">
       <div class="aside">
-        <p class="kicker">background style 14 / 22</p>
         <h2>Cloud sky</h2>
+        <p class="meta">background style <b>14 of 22</b></p>
         <p class="note"><b>In one line.</b> Soft cumulus over blue. Optimistic, open, spacious.</p>
       </div>
       <div class="prose">
@@ -234,7 +232,7 @@ h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
 
         <h3>How it is built</h3>
         <ul class="feats"><li>hand-written CSS</li></ul>
-        <p>One CSS rule set. Nothing is fetched: no images, no fonts, no library, no network call. The whole style is a handful of declarations is drawn by gradients, masks and transforms, which is why it stays crisp at any size and costs nothing to load.</p>
+        <p>One CSS rule set. Nothing is fetched: no images, no fonts, no library, no network call. It is drawn by gradients, masks and transforms, which is why it stays crisp at any size and costs nothing to load.</p>
 
         <h3>Where it earns its place</h3>
         <p>Put it behind a section that has real content in front of it, keep the type plain, and check the contrast of every line that sits on top. One style per page: two of these fighting each other reads as noise, not texture.</p>

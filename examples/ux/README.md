@@ -50,6 +50,28 @@ xdg-open examples/ux/index.html  # Linux
 | 18 | Frequency of use | If people do it 50 times a day, skip the animation |
 | 19 | Peak-end rule | People remember the best part and the ending. End on a win |
 
+## How they were checked
+
+These 19 pages are part of the same Impeccable pass as the other 34 (`npx impeccable detect
+examples/`), which started at 559 findings and now returns 0. What it changed on the rigs:
+
+- the principle label above each `<h1>` is gone; the count and theme now sit in a plain line
+  under the `<h2>`.
+- the stage stopped being a card. It is a full-width surface with a rule top and bottom, so
+  the demo's own card is the only card on the page instead of a card inside a card. That
+  cleared ten nested-container findings at once.
+- navy elevation on the dark hero became neutral, and the amber glow on the Fitts target and
+  the von Restorff badge went the same way.
+- readout labels, captions and axis ticks came up to a 12px floor, and the greys moved from
+  2.6:1 to 5.4:1 against their own panel.
+- the `Interruptible motion` tab now paints its own navy, so white-on-navy is measured
+  against navy rather than against the bar behind it.
+- readout placeholders use `…`, not an em dash.
+
+Two rules are waived in-file, both on `em-dash-overuse`: the detector counts the CSS
+custom-property tokens inside the `<pre>` source panel as em dashes, so those two pages
+report 8 to 29 while their prose carries none. The reason is written into each file.
+
 ## Regenerating
 
 The pages come from `.gen_ux.py` in the repo root. Edit a demo there, then run

@@ -40,11 +40,45 @@ disintegration samples its text into a few thousand points on a canvas, the cyli
 eight panels on a real 3D drum, and the tunnel is a projected star field whose streak
 length comes from your scroll speed.
 
+## How they were checked
+
+Every file here, plus the 19 rigs in `ux/`, is run through [Impeccable](https://github.com/pbakaus/impeccable)'s
+design detector before it is committed:
+
+```sh
+npx impeccable detect examples/
+```
+
+The first pass over this set returned **559 findings across 53 files** (475 warnings, 84
+advisory). The current build returns **0**. What that pass changed:
+
+- the tracked-caps label sitting above every `<h1>` is gone. The heading carries itself, and
+  the index number moved to a plain line under the `<h2>`.
+- accent bars down the left edge of a box were replaced with a full border and a tint.
+- coloured glows (amber buttons, teal text-shadow, navy elevation on a dark hero) became
+  neutral elevation.
+- every text colour was lifted clear of 4.5:1. `#17b8a6` on white is 2.49:1, so teal text
+  now uses `--teal-ink` at 6.39:1, and amber text uses `--amber-ink` at 5.92:1.
+- all UI text came up to a 12px floor. There were 135 labels under 11px.
+- violet accents were swapped for blue, the one generated hue the detector calls out by name.
+- three decorative two-axis grid overlays, two overshoot easings and one wide-tracked
+  sentence were removed.
+
+Some rules are **waived in the file rather than fixed**, each with its reason written beside
+it as an `<!-- impeccable-disable ... -->` comment: repeating gradients on the textile and
+print styles (the texture is the style), grid-line backgrounds on the grid styles, and the
+dot-field word on the particle preview. The detector can report a waiver that has stopped
+covering anything, so none of them can quietly go stale:
+
+```sh
+npx impeccable detect examples/ --report-unused-ignores
+```
+
 ## Reusing one
 
 Copy the labelled rule set into your own page, then adjust the two custom properties the
 scaffold uses for contrast: `--ink` (text on light) and the hero's `color` (text over the
-style). Check both against the background before you ship it — the full checklist is in
+style). Check both against the background before you ship it. The full checklist is in
 `authored/website-starter/checklist.md`.
 
 ## Regenerating
