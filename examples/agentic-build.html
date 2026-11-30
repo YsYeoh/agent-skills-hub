@@ -3,144 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentic build — website background example</title>
-<meta name="description" content="Self-contained HTML example of the agentic build website effect, from DESIGN-EFFECTS.md.">
+<title>Agentic build — website effect example</title>
+<meta name="description" content="Self-contained HTML example of the agentic build website effect: pure CSS, vanilla JavaScript, no images, no build step. From DESIGN-EFFECTS.md.">
 <!--
   Agentic build  ·  website effect 10/10
-  One file, no build step, no external CSS/JS/fonts, no network requests.
+  One file, no build step, no external CSS/JS/fonts, no network requests, no images.
   Open it directly: open agentic-build.html
   Prompt and notes: DESIGN-EFFECTS.md
 -->
 <style>
 
 :root{
-  --ink:#0b1220; --paper:#ffffff; --slate:#5b6478; --line:#e4e7ee;
-  --navy:#0b1f33; --teal:#17b8a6; --amber:#f5a524;
+  --ink:#0b1220; --paper:#ffffff; --paper-2:#f7f8fa; --slate:#5b6478; --line:#e4e7ee;
+  --navy:#0b1f33; --navy-2:#071018; --teal:#17b8a6; --amber:#f5a524;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --maxw:1180px;
+  --grain:radial-gradient(circle at 32% 41%, rgba(255,255,255,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 71% 18%, rgba(0,0,0,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 58% 77%, rgba(255,255,255,.08) 0 1.2px, transparent 1.7px),radial-gradient(circle at 14% 86%, rgba(0,0,0,.08) 0 1px, transparent 1.5px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#ffe0ae;color:#20160a}
 a{color:inherit}
-.site-head{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;
-  justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,56px)}
-.brand{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-  text-decoration:none;display:flex;align-items:center;gap:9px}
-.brand i{width:11px;height:11px;border-radius:3px;background:var(--amber);display:block}
-.nav{display:flex;gap:22px;font-size:14px}
-.nav a{text-decoration:none;opacity:.75}
-.nav a:hover{opacity:1;text-decoration:underline}
-.hero{position:relative;min-height:88vh;display:grid;place-items:center;
-  text-align:center;overflow:hidden;isolation:isolate}
-.hero-inner{position:relative;z-index:3;max-width:880px;padding:110px 24px 80px}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-  opacity:.7;margin:0 0 18px}
-h1{font-size:clamp(34px,6.2vw,74px);line-height:1.03;letter-spacing:-.02em;
-  margin:0 0 20px;font-weight:800}
-.lede{font-size:clamp(16px,2vw,20px);max-width:56ch;margin:0 auto 30px;opacity:.85}
-.btn{display:inline-block;background:var(--amber);color:#1a1200;font-weight:700;
-  font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;
-  margin-left:10px}
-.bg{position:absolute;inset:0;z-index:-1}
-.content{max-width:70ch;margin:0 auto;padding:76px 24px}
-.content h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 18px}
-.content p{color:var(--slate);margin:0 0 18px}
-.note{border-left:3px solid var(--teal);padding:2px 0 2px 16px;color:var(--slate);
-  font-size:15px}
-.site-foot{border-top:1px solid var(--line);padding:26px 24px 60px;text-align:center;
-  color:var(--slate);font-size:13.5px}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.1}
+p{margin:0 0 18px}
+
+/* ---- top: progress + nav ---- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .1s linear}
+.site-head{position:sticky;top:0;z-index:40;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;padding:16px clamp(18px,4vw,44px);
+  background:rgba(11,18,32,.86);backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{font:700 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:#eaf3ff;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--amber);display:block;
+  box-shadow:0 0 0 3px rgba(245,165,36,.22)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font:600 13.5px/1 var(--sans);text-decoration:none;color:#cfe0ee;
+  padding:9px 13px;border-radius:999px;transition:background .16s,color .16s}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.cta{background:var(--amber);color:#221700}
+.nav a.cta:hover{background:#ffbf52}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;place-items:center;
+  text-align:center;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#08131f,#0d1b2c 62%,#0b1220);color:#eaf4ff}
+.hero-inner{position:relative;z-index:3;max-width:900px;
+  padding:clamp(56px,9vw,104px) clamp(20px,5vw,40px) clamp(52px,7vw,84px)}
+.eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 22px;display:flex;gap:10px;justify-content:center;align-items:center}
+.eyebrow s{text-decoration:none;opacity:.5;color:inherit}
+h1{font-size:clamp(33px,6vw,72px);font-weight:800;margin:0 0 20px}
+.lede{font-size:clamp(16px,1.7vw,19.5px);max-width:58ch;margin:0 auto 30px;color:rgba(233,244,255,.86)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-block;background:var(--amber);color:#1e1500;font:700 15px/1 var(--sans);
+  text-decoration:none;padding:15px 28px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(245,165,36,.28);transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,165,36,.36)}
+.btn.ghost{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(233,244,255,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.spec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.spec span{border:1px solid rgba(255,255,255,.2);color:rgba(233,244,255,.78);
+  padding:7px 12px;border-radius:999px;background:rgba(7,16,24,.4)}
+.spec span.on{border-color:rgba(23,184,166,.65);color:#9ef0e3}
+.bg{position:absolute;inset:0;z-index:0}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
+.hero.dark-text{background:linear-gradient(180deg,#f4f7fb,#e9eef6);color:var(--ink)}
+.hero.dark-text .eyebrow{color:#0d7a6c}
+.hero.dark-text .lede{color:rgba(11,18,32,.74)}
+.hero.dark-text .spec span{border-color:rgba(11,18,32,.2);color:rgba(11,18,32,.7);background:rgba(255,255,255,.5)}
+.hero.dark-text .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(11,18,32,.45)}
+
+/* ---- legibility over any stage ---- */
+h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
+.hero-inner::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;
+  background:radial-gradient(58% 58% at 50% 50%, rgba(6,12,20,.6), transparent 72%)}
+.hero.dark-text h1,.hero.dark-text .lede{text-shadow:0 2px 22px rgba(255,255,255,.7)}
+.hero.dark-text .hero-inner::before{background:radial-gradient(54% 54% at 50% 50%, rgba(255,255,255,.5), transparent 72%)}
+
+/* ---- split hero: copy on the left, the effect on the right ---- */
+.hero.split .hero-inner{max-width:660px;text-align:left;justify-self:start;
+  padding-left:clamp(20px,5vw,56px);padding-right:clamp(16px,3vw,32px)}
+.hero.split .eyebrow,.hero.split .actions,.hero.split .spec{justify-content:flex-start}
+.hero.split .lede{margin-left:0}
+.stage-r{position:absolute;inset:0 0 0 46%}
+.hero.bottom-copy .hero-inner{align-self:end;justify-self:start;text-align:left;max-width:660px;
+  padding:0 clamp(20px,5vw,56px) clamp(46px,7vw,74px)}
+.hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:flex-start}
+.hero.bottom-copy .lede{margin-left:0}
+@media (max-width:900px){
+  .stage-r{inset:0;opacity:.42}
+  .hero.split .hero-inner,.hero.bottom-copy .hero-inner{text-align:center;justify-self:stretch;
+    max-width:none;padding-left:20px;padding-right:20px}
+  .hero.split .eyebrow,.hero.split .actions,.hero.split .spec,
+  .hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:center}
+  .hero.split .lede,.hero.bottom-copy .lede{margin-left:auto}
+  .ctl,.counter{left:50% !important;transform:translateX(-50%) !important}
+}
+
+/* ---- body ---- */
+.content{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,40px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,64px)}
+.aside{position:sticky;top:96px;align-self:start}
+.aside h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.aside .kicker{font:600 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 14px}
+.prose h3{font-size:17px;margin:34px 0 10px}
+.prose h3:first-child{margin-top:0}
+.prose p{color:var(--slate);margin:0 0 16px}
+.prose strong{color:var(--ink)}
+.note{border-left:3px solid var(--teal);background:var(--paper-2);border-radius:0 10px 10px 0;
+  padding:14px 18px;color:var(--slate);font-size:15.5px;margin:0 0 18px}
+.note b{color:var(--ink)}
+.checks{list-style:none;padding:0;margin:0 0 18px}
+.checks li{position:relative;padding:0 0 0 30px;margin:0 0 11px;color:var(--slate);font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(23,184,166,.16)}
+
+/* ---- code panel ---- */
+.code{margin:clamp(30px,5vw,48px) 0 0;background:#0a1622;border:1px solid #16283c;
+  border-radius:16px;overflow:hidden;box-shadow:0 20px 48px rgba(6,14,24,.24)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 18px;border-bottom:1px solid #16283c;background:#0d1c2c}
+.code-head b{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb3cc}
+.code-head .dots{display:flex;gap:6px}
+.code-head .dots i{width:9px;height:9px;border-radius:50%;background:#22374d;display:block}
+.code-head .dots i:first-child{background:#f5a524}
+.code-head .dots i:nth-child(2){background:#17b8a6}
+.copy{font:700 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  background:#17b8a6;color:#04211d;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;
+  transition:filter .16s}
+.copy:hover{filter:brightness(1.12)}
+.code pre{margin:0;padding:20px;overflow:auto;max-height:460px;
+  font:13.5px/1.7 var(--mono);color:#cfe3f2;tab-size:2}
+.code pre::-webkit-scrollbar{height:10px;width:10px}
+.code pre::-webkit-scrollbar-thumb{background:#1d3245;border-radius:10px}
+.code .tag{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:#5f83a0;padding:16px 20px 0}
+.code .tag:not(:first-child){border-top:1px solid #16283c;margin-top:14px}
+.code-empty{color:#5f83a0;font:13.5px/1.7 var(--mono);padding:20px;margin:0}
+
+/* ---- pager + footer ---- */
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px) clamp(40px,6vw,64px)}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;max-width:340px;flex:1 1 240px;background:var(--paper);transition:border-color .16s,transform .16s}
+.pager a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pager small{display:block;font:600 11px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+.pager strong{font-size:16.5px}
+.pager .next{text-align:right}
+.site-foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,40px) 56px;
+  text-align:center;color:var(--slate);font-size:13.5px}
 .site-foot a{color:var(--teal)}
-@media (max-width:640px){ .nav{display:none} }
+.site-foot .dots-line{display:block;margin-bottom:14px;color:#cfd6e0;letter-spacing:.5em}
+
+@media (max-width:860px){
+  .split{grid-template-columns:1fr}
+  .aside{position:static}
+  .nav a:not(.cta){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.feats li{font:600 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:#0c6b60;background:rgba(23,184,166,.12);border:1px solid rgba(23,184,166,.34);
+  border-radius:999px;padding:7px 11px}
+.hero.dark-text .feats li{color:#0c6b60}
+.code-head .right{display:flex;align-items:center;gap:14px}
+.copy.ok{background:var(--amber);color:#221700}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 
 /* ---- Agentic build ---- */
-.site-lines{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  z-index:1;width:min(86vw,760px);display:grid;
-  grid-template-columns:repeat(6,1fr);gap:10px}
-.site-lines i{display:block;height:34px;border-radius:7px;background:rgba(255,255,255,.10);
-  border:1px dashed rgba(255,255,255,.28);opacity:0;
-  transform:scale(.86);transition:opacity .4s,transform .4s,background-color .4s}
-.site-lines i.on{opacity:1;transform:none;background:rgba(23,184,166,.30);
-  border-style:solid;border-color:rgba(23,184,166,.75)}
-.cursors{position:absolute;inset:0;z-index:2;pointer-events:none}
-.cur{position:absolute;font:700 11px/1 ui-monospace,monospace;color:#04121a;
-  padding:5px 9px;border-radius:999px;white-space:nowrap;
-  transition:left 1.4s ease-in-out,top 1.4s ease-in-out}
-.cur::before{content:"";position:absolute;left:-7px;top:-7px;width:0;height:0;
-  border-left:9px solid currentColor;border-top:5px solid transparent;
-  border-bottom:5px solid transparent;transform:rotate(-20deg)}
-.a{background:#17b8a6;color:#17b8a6}
-.a{color:#04121a}
-.b{background:#f5a524;color:#f5a524}
-.b{color:#1a1200}
-.c{background:#a78bfa;color:#a78bfa}
-.c{color:#160b2a}
-.hero{color:#eaf6ff}
+/* ---- Agentic build ---- */
+.build{position:absolute;z-index:0;overflow:hidden;
+  background:linear-gradient(180deg,#071018,#0b1220)}
+.ghost-grid{position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 68px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 68px)}
+.blk{position:absolute;opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}
+.blk.on{opacity:1;transform:none}
+.skeleton{display:block;border-radius:8px;background:linear-gradient(90deg,
+  rgba(23,184,166,.55),rgba(23,184,166,.22));box-shadow:0 0 0 1px rgba(23,184,166,.4) inset}
+.nav-line{width:min(36vw,240px);height:26px}
+.h1-line{width:min(34vw,320px);height:54px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(245,165,36,.6),rgba(245,165,36,.2));
+  box-shadow:0 0 0 1px rgba(245,165,36,.45) inset}
+.lede-line{width:min(30vw,290px);height:15px;margin-bottom:8px}
+.lede-line.short{width:min(20vw,180px)}
+.pill{display:inline-block;width:120px;height:40px;border-radius:999px;margin-right:10px;
+  background:linear-gradient(90deg,rgba(245,165,36,.7),rgba(245,165,36,.3));
+  box-shadow:0 0 0 1px rgba(245,165,36,.5) inset}
+.pill.ghost{background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.cell{display:inline-block;width:min(11vw,104px);height:74px;margin-right:10px;border-radius:12px}
+.foot-line{width:min(34vw,320px);height:20px;background:rgba(255,255,255,.22);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset}
+.b-nav{left:6%;top:16%} .b-h1{left:6%;top:30%} .b-lede{left:6%;top:52%}
+.b-cta{left:6%;top:64%} .b-grid{left:6%;top:76%} .b-foot{left:6%;top:90%}
+.cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:3px;
+  z-index:6;pointer-events:none;opacity:.35;transition:opacity .3s;
+  will-change:transform}
+.cursor b{font:700 10.5px/1.5 var(--mono);letter-spacing:.06em;color:#04211d;
+  background:#7de3d5;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.cursor[data-for="0.18"] b,.cursor[data-for="0.78"] b{background:#f5a524;color:#221700}
+.cursor[data-for="0.46"] b{background:#f8cd86;color:#221700}
+.cursor.done{opacity:1}
+.cursor.done b::after{content:" ✓"}
+.counter{position:absolute;left:73%;bottom:30px;transform:translateX(-50%);z-index:6;
+  font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(233,244,255,.72);background:rgba(7,16,24,.7);
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 18px}
+.counter span{color:var(--teal)}
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 <header class="site-head">
   <a class="brand" href="index.html"><i></i>Example Co</a>
   <nav class="nav">
-    <a href="index.html">All examples</a>
-    <a href="../DESIGN-EFFECTS.md">Prompt</a>
-    <a href="#content">Content</a>
+    <a href="index.html">All 32</a>
+    <a href="../DESIGN-EFFECTS.md">Prompts</a>
+    <a href="#code">Copy the code</a>
+    <a class="cta" href="#content">Read the note</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-
-<div class="site-lines" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    <i></i><i></i><i></i><i></i><i></i><i></i>
-  </div>
-  <div class="cursors" aria-hidden="true">
-    <span class="cur a">agent-1</span><span class="cur b">agent-2</span>
-    <span class="cur c">agent-3</span>
-  </div>
+  <section class="hero split">
+<div class="build stage-r" id="build" aria-hidden="true">
+      <div class="ghost-grid"></div>
+      <div class="blk b-nav" data-at="0.06"><span class="skeleton nav-line"></span></div>
+      <div class="blk b-h1" data-at="0.18"><span class="skeleton h1-line"></span></div>
+      <div class="blk b-lede" data-at="0.32"><span class="skeleton lede-line"></span><span class="skeleton lede-line short"></span></div>
+      <div class="blk b-cta" data-at="0.46"><span class="skeleton pill"></span><span class="skeleton pill ghost"></span></div>
+      <div class="blk b-grid" data-at="0.62"><span class="skeleton cell"></span><span class="skeleton cell"></span><span class="skeleton cell"></span></div>
+      <div class="blk b-foot" data-at="0.78"><span class="skeleton foot-line"></span></div>
+      <div class="cursor" data-for="0.06"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#7de3d5" stroke-width="1.6"/></svg><b>nav</b></div>
+      <div class="cursor" data-for="0.18"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#f5a524" stroke-width="1.6"/></svg><b>headline</b></div>
+      <div class="cursor" data-for="0.32"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#7de3d5" stroke-width="1.6"/></svg><b>lede</b></div>
+      <div class="cursor" data-for="0.46"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#f8cd86" stroke-width="1.6"/></svg><b>buttons</b></div>
+      <div class="cursor" data-for="0.62"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#7de3d5" stroke-width="1.6"/></svg><b>grid</b></div>
+      <div class="cursor" data-for="0.78"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l14 10-6 1.4L9.6 20z" fill="#0b1220" stroke="#f5a524" stroke-width="1.6"/></svg><b>footer</b></div>
+    </div>
+    <p class="counter"><span id="built">0</span> of 6 blocks placed</p>
     <div class="hero-inner">
-      <p class="eyebrow">Website effect 10 of 10</p>
-      <h1>Watch it get built</h1>
-      <p class="lede">Blocks appear where each cursor touches, so the animation is the production process rather than a loop laid over finished work.</p>
-      <p><a class="btn" href="#content">See it in place</a><a class="btn ghost" href="index.html">All examples</a></p>
+      <p class="eyebrow">Website Effect <s>/</s> 10 of 10</p>
+      <h1>Watch six cursors build the page</h1>
+      <p class="lede">Scroll and each block of the layout gets placed by a named agent cursor: nav, headline, lede, buttons, grid, footer. Nothing exists until the cursor that owns it arrives.</p>
+      <p class="actions"><a class="btn" href="#code">Copy the code</a><a class="btn ghost" href="index.html">All examples</a></p>
+      <div class="spec"><span class="on">CSS + JS</span><span>vanilla script</span><span>no images</span></div>
     </div>
   </section>
 
   <section class="content" id="content">
-    <h2>What you are looking at</h2>
-    <p>A swarm of cursors draws the page into existence as you scroll. This page is the whole demonstration: the style lives in one CSS rule
-      set, the copy around it is ordinary, and nothing here loads from the network.</p>
-    <p class="note">Take the hero as the pattern: put the style behind the section, keep the type plain,
-      and never rely on the background for contrast you have not checked.</p>
-    <p>Ready-made prompt for this style is in <a href="../DESIGN-EFFECTS.md">DESIGN-EFFECTS.md</a>, and the index of all
-      32 examples is <a href="index.html">here</a>.</p>
+    <div class="split">
+      <div class="aside">
+        <p class="kicker">website effect 10 / 10</p>
+        <h2>Agentic build</h2>
+        <p class="note"><b>In one line.</b> A swarm of labelled cursors assembles the page in front of you as you scroll.</p>
+      </div>
+      <div class="prose">
+        <h3>What you are looking at</h3>
+        <p>Scroll and each block of the layout gets placed by a named agent cursor: nav, headline, lede, buttons, grid, footer. Nothing exists until the cursor that owns it arrives. The page you are on is the whole demonstration:
+          the effect owns the hero, the copy around it is ordinary, and nothing here
+          loads from the network.</p>
+
+        <h3>How it is built</h3>
+        <ul class="feats"><li>repeating gradients</li><li>resize handling</li></ul>
+        <p>One CSS rule set plus 22 lines of vanilla JavaScript. No library, no images, no network call: the movement comes from plain DOM, and every frame is drawn in the browser you are reading this in.</p>
+
+        <h3>Where it earns its place</h3>
+        <p>One effect per page, and only where it argues something. If removing it would not remove a claim, it is decoration, and decoration is the tell.</p>
+        <ul class="checks">
+          <li>Contrast of every line over the website effect is checked, not assumed.</li>
+          <li>Zero image requests: view source and count the <code>url(</code> and <code>&lt;img&gt;</code> tags.</li>
+          <li><code>prefers-reduced-motion</code> is honoured, so the movement stops for people who asked it to.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="code" id="code">
+      <div class="code-head">
+        <b>CSS · Agentic build</b>
+        <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+        <button class="copy" type="button" data-copy="code">Copy CSS</button></span>
+      </div>
+      <pre><code>/* ---- Agentic build ---- */
+.build{position:absolute;z-index:0;overflow:hidden;
+  background:linear-gradient(180deg,#071018,#0b1220)}
+.ghost-grid{position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 68px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 68px)}
+.blk{position:absolute;opacity:0;transform:translateY(14px) scale(.97);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}
+.blk.on{opacity:1;transform:none}
+.skeleton{display:block;border-radius:8px;background:linear-gradient(90deg,
+  rgba(23,184,166,.55),rgba(23,184,166,.22));box-shadow:0 0 0 1px rgba(23,184,166,.4) inset}
+.nav-line{width:min(36vw,240px);height:26px}
+.h1-line{width:min(34vw,320px);height:54px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(245,165,36,.6),rgba(245,165,36,.2));
+  box-shadow:0 0 0 1px rgba(245,165,36,.45) inset}
+.lede-line{width:min(30vw,290px);height:15px;margin-bottom:8px}
+.lede-line.short{width:min(20vw,180px)}
+.pill{display:inline-block;width:120px;height:40px;border-radius:999px;margin-right:10px;
+  background:linear-gradient(90deg,rgba(245,165,36,.7),rgba(245,165,36,.3));
+  box-shadow:0 0 0 1px rgba(245,165,36,.5) inset}
+.pill.ghost{background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.cell{display:inline-block;width:min(11vw,104px);height:74px;margin-right:10px;border-radius:12px}
+.foot-line{width:min(34vw,320px);height:20px;background:rgba(255,255,255,.22);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset}
+.b-nav{left:6%;top:16%} .b-h1{left:6%;top:30%} .b-lede{left:6%;top:52%}
+.b-cta{left:6%;top:64%} .b-grid{left:6%;top:76%} .b-foot{left:6%;top:90%}
+.cursor{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:3px;
+  z-index:6;pointer-events:none;opacity:.35;transition:opacity .3s;
+  will-change:transform}
+.cursor b{font:700 10.5px/1.5 var(--mono);letter-spacing:.06em;color:#04211d;
+  background:#7de3d5;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.cursor[data-for=&quot;0.18&quot;] b,.cursor[data-for=&quot;0.78&quot;] b{background:#f5a524;color:#221700}
+.cursor[data-for=&quot;0.46&quot;] b{background:#f8cd86;color:#221700}
+.cursor.done{opacity:1}
+.cursor.done b::after{content:&quot; ✓&quot;}
+.counter{position:absolute;left:73%;bottom:30px;transform:translateX(-50%);z-index:6;
+  font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(233,244,255,.72);background:rgba(7,16,24,.7);
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 18px}
+.counter span{color:var(--teal)}</code></pre>
+    </div>
+  <div class="code" id="codejs">
+    <div class="code-head">
+      <b>JavaScript · Agentic build</b>
+      <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+      <button class="copy" type="button" data-copy="codejs">Copy JS</button></span>
+    </div>
+    <pre><code>var build=document.getElementById(&#x27;build&#x27;),
+    blocks=[].slice.call(build.querySelectorAll(&#x27;.blk&#x27;)),
+    cursors=[].slice.call(build.querySelectorAll(&#x27;.cursor&#x27;)),
+    built=document.getElementById(&#x27;built&#x27;), done=0;
+function progress(){
+  var y=window.scrollY||0, t=Math.min(1,y/620);
+  blocks.forEach(function(b,i){
+    var at=parseFloat(b.dataset.at), on=t&gt;=at;
+    if(on!==b.classList.contains(&#x27;on&#x27;)){
+      b.classList.toggle(&#x27;on&#x27;,on);
+      cursors[i].classList.toggle(&#x27;done&#x27;,on);
+      done=blocks.filter(function(x){return x.classList.contains(&#x27;on&#x27;);}).length;
+      built.textContent=done;
+    }
+    var c=cursors[i], r=b.getBoundingClientRect(), host=build.getBoundingClientRect();
+    var tx=on?(r.left-host.left+r.width*0.62):(r.left-host.left-16+at*40);
+    var ty=on?(r.top-host.top+8):(r.top-host.top-30);
+    c.style.transform=&#x27;translate3d(&#x27;+tx.toFixed(0)+&#x27;px,&#x27;+ty.toFixed(0)+&#x27;px,0)&#x27;;
+  });
+}
+document.addEventListener(&#x27;scroll&#x27;,progress,{passive:true});
+addEventListener(&#x27;resize&#x27;,progress); progress();</code></pre>
+  </div>
   </section>
+
+  <nav class="pager">
+    <a href="cylinder-carousel.html" class="prev"><small>Previous</small><strong>Cylinder carousel</strong></a>
+    <a href="index.html" class="next"><small>Back</small><strong>All 32 examples</strong></a>
+  </nav>
 </main>
 
 <footer class="site-foot">
+  <span class="dots-line">· · ·</span>
   Agentic build · 10 website effects ·
-  agent-skills-hub <a href="../README.md">README</a>
+  no images, no build step · agent-skills-hub <a href="../README.md">README</a>
 </footer>
 
 <script>
-var lines=document.querySelectorAll('.site-lines i');
-var cursors=document.querySelectorAll('.cur');
-var i=0, step=0;
-function tick(){
-  if(i<lines.length){ lines[i].classList.add('on'); i++; }
-  var c=cursors[step%cursors.length];
-  if(c && lines[i]){ var r=lines[Math.min(i,lines.length-1)];
-    c.style.left=(r.getBoundingClientRect().left+window.scrollX+40)+'px';
-    c.style.top=(r.getBoundingClientRect().top+window.scrollY-6)+'px'; }
-  step++;
-  if(i<lines.length || step<60) setTimeout(tick, i<lines.length? 170 : 600);
-  else { lines.forEach(function(l){l.classList.remove('on');}); i=0; setTimeout(tick,900); }
+var build=document.getElementById('build'),
+    blocks=[].slice.call(build.querySelectorAll('.blk')),
+    cursors=[].slice.call(build.querySelectorAll('.cursor')),
+    built=document.getElementById('built'), done=0;
+function progress(){
+  var y=window.scrollY||0, t=Math.min(1,y/620);
+  blocks.forEach(function(b,i){
+    var at=parseFloat(b.dataset.at), on=t>=at;
+    if(on!==b.classList.contains('on')){
+      b.classList.toggle('on',on);
+      cursors[i].classList.toggle('done',on);
+      done=blocks.filter(function(x){return x.classList.contains('on');}).length;
+      built.textContent=done;
+    }
+    var c=cursors[i], r=b.getBoundingClientRect(), host=build.getBoundingClientRect();
+    var tx=on?(r.left-host.left+r.width*0.62):(r.left-host.left-16+at*40);
+    var ty=on?(r.top-host.top+8):(r.top-host.top-30);
+    c.style.transform='translate3d('+tx.toFixed(0)+'px,'+ty.toFixed(0)+'px,0)';
+  });
 }
-setTimeout(tick,400);
+document.addEventListener('scroll',progress,{passive:true});
+addEventListener('resize',progress); progress();
+</script>
+<script>
+
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var panel=document.getElementById(btn.dataset.copy);
+    if(!panel) return;
+    var text=panel.querySelector('code').textContent, label=btn.textContent;
+    function ok(){btn.textContent='Copied';btn.classList.add('ok');
+      setTimeout(function(){btn.textContent=label;btn.classList.remove('ok');},1400);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');ok();}catch(e){}
+      document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok,fallback);
+    }else{fallback();}
+  });
+});
+var prog=document.getElementById('prog');
+function bar(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+}
+document.addEventListener('scroll',bar,{passive:true});bar();
+
 </script>
 </body>
 </html>

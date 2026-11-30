@@ -17,7 +17,8 @@ One render per keyword, made with the sample prompt under its name below.
 ## Run it in a browser
 
 Every keyword above links to a working page: one self-contained HTML file with the style in a
-single labelled rule set, no build step and no network requests. Open
+single labelled rule set, no build step, no network requests and no images — every pixel is CSS.
+Open
 [`examples/index.html`](examples/index.html) for all 22 at once, or open any single file
 straight from disk.
 

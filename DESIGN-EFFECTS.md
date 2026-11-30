@@ -37,8 +37,10 @@ One render per effect, made with the sample prompt under its name below.
 ## Run it in a browser
 
 Each effect links to a working page: one self-contained HTML file with the effect in a single
-labelled rule set. Four of the ten need a short vanilla JavaScript block because they follow the
-pointer or scroll position; the other six are pure CSS. Open
+labelled rule set. All ten drive themselves with a short vanilla JavaScript block — pointer,
+scroll or canvas, no library — and carry no images, no fonts and no network request, so the
+whole effect is visible in view-source. Each page has a Copy CSS / Copy JS button above the
+code. Open
 [`examples/index.html`](examples/index.html) for all 32 examples (backgrounds and effects
 together).
 

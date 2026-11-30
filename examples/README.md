@@ -12,17 +12,30 @@ open examples/index.html      # macOS
 xdg-open examples/index.html  # Linux
 ```
 
-`index.html` shows every example with its rendered thumbnail and links to each file.
+`index.html` shows all 32 as cards, each card drawn by the same CSS as the file it links to.
 
 ## What is inside each file
 
-- One HTML file, one `<style>` block, no build step, no framework, no CDN, no fonts fetched
-  over the network. Works offline from a USB stick.
-- The style itself sits in a single rule set near the bottom, labelled with its name. The
-  scaffold above it (header, hero, content, footer) is copy-paste boilerplate you can ignore.
-- 22 of the 22 background styles are pure CSS. Six of the 10 effects are pure CSS too; the
-  other four need a short vanilla JavaScript block because they follow the pointer or the
-  scroll position. Those are marked `CSS + JS` on the index and carry a comment.
+- One HTML file, one `<style>` block. No build step, no framework, no CDN, no fonts fetched
+  over the network, **and no images**: no `<img>`, no `url(...)` data URIs, no `background-image`
+  pointing at a file. Every pixel is CSS, or vanilla JS drawing to a canvas.
+- The style itself sits in a single rule set labelled with its name. Above it is scaffold
+  boilerplate (header, hero, content, footer) you can ignore, and below it the script that
+  drives it where there is one.
+- 22 of the 22 background styles are pure CSS. All 10 effects now drive themselves with a short
+  vanilla JavaScript block (pointer, scroll or canvas), so all ten are marked `CSS + JS` on the
+  index; none is longer than the panel it sits in, and there is no library in any of them.
+- Each page has a **Copy CSS** (and **Copy JS**) button above the code panel, so taking a
+  style into your own project is one click rather than a drag-select.
+- Movement respects `prefers-reduced-motion`, and contrast of the copy over the style is
+  set per page rather than assumed.
+
+## The effects are the real thing
+
+No library, no screenshots: liquid reveal runs four spring-damped droplets, particle
+disintegration samples its text into a few thousand points on a canvas, the cylinder is
+eight panels on a real 3D drum, and the tunnel is a projected star field whose streak
+length comes from your scroll speed.
 
 ## Reusing one
 

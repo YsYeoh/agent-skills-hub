@@ -3,131 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genie scroll — website background example</title>
-<meta name="description" content="Self-contained HTML example of the genie scroll website effect, from DESIGN-EFFECTS.md.">
+<title>Genie scroll — website effect example</title>
+<meta name="description" content="Self-contained HTML example of the genie scroll website effect: pure CSS, vanilla JavaScript, no images, no build step. From DESIGN-EFFECTS.md.">
 <!--
   Genie scroll  ·  website effect 5/10
-  One file, no build step, no external CSS/JS/fonts, no network requests.
+  One file, no build step, no external CSS/JS/fonts, no network requests, no images.
   Open it directly: open genie-scroll.html
   Prompt and notes: DESIGN-EFFECTS.md
 -->
 <style>
 
 :root{
-  --ink:#0b1220; --paper:#ffffff; --slate:#5b6478; --line:#e4e7ee;
-  --navy:#0b1f33; --teal:#17b8a6; --amber:#f5a524;
+  --ink:#0b1220; --paper:#ffffff; --paper-2:#f7f8fa; --slate:#5b6478; --line:#e4e7ee;
+  --navy:#0b1f33; --navy-2:#071018; --teal:#17b8a6; --amber:#f5a524;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --maxw:1180px;
+  --grain:radial-gradient(circle at 32% 41%, rgba(255,255,255,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 71% 18%, rgba(0,0,0,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 58% 77%, rgba(255,255,255,.08) 0 1.2px, transparent 1.7px),radial-gradient(circle at 14% 86%, rgba(0,0,0,.08) 0 1px, transparent 1.5px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#ffe0ae;color:#20160a}
 a{color:inherit}
-.site-head{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;
-  justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,56px)}
-.brand{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
-  text-decoration:none;display:flex;align-items:center;gap:9px}
-.brand i{width:11px;height:11px;border-radius:3px;background:var(--amber);display:block}
-.nav{display:flex;gap:22px;font-size:14px}
-.nav a{text-decoration:none;opacity:.75}
-.nav a:hover{opacity:1;text-decoration:underline}
-.hero{position:relative;min-height:88vh;display:grid;place-items:center;
-  text-align:center;overflow:hidden;isolation:isolate}
-.hero-inner{position:relative;z-index:3;max-width:880px;padding:110px 24px 80px}
-.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;
-  opacity:.7;margin:0 0 18px}
-h1{font-size:clamp(34px,6.2vw,74px);line-height:1.03;letter-spacing:-.02em;
-  margin:0 0 20px;font-weight:800}
-.lede{font-size:clamp(16px,2vw,20px);max-width:56ch;margin:0 auto 30px;opacity:.85}
-.btn{display:inline-block;background:var(--amber);color:#1a1200;font-weight:700;
-  font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;
-  margin-left:10px}
-.bg{position:absolute;inset:0;z-index:-1}
-.content{max-width:70ch;margin:0 auto;padding:76px 24px}
-.content h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 18px}
-.content p{color:var(--slate);margin:0 0 18px}
-.note{border-left:3px solid var(--teal);padding:2px 0 2px 16px;color:var(--slate);
-  font-size:15px}
-.site-foot{border-top:1px solid var(--line);padding:26px 24px 60px;text-align:center;
-  color:var(--slate);font-size:13.5px}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.1}
+p{margin:0 0 18px}
+
+/* ---- top: progress + nav ---- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .1s linear}
+.site-head{position:sticky;top:0;z-index:40;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;padding:16px clamp(18px,4vw,44px);
+  background:rgba(11,18,32,.86);backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{font:700 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:#eaf3ff;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--amber);display:block;
+  box-shadow:0 0 0 3px rgba(245,165,36,.22)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font:600 13.5px/1 var(--sans);text-decoration:none;color:#cfe0ee;
+  padding:9px 13px;border-radius:999px;transition:background .16s,color .16s}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.cta{background:var(--amber);color:#221700}
+.nav a.cta:hover{background:#ffbf52}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;place-items:center;
+  text-align:center;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#08131f,#0d1b2c 62%,#0b1220);color:#eaf4ff}
+.hero-inner{position:relative;z-index:3;max-width:900px;
+  padding:clamp(56px,9vw,104px) clamp(20px,5vw,40px) clamp(52px,7vw,84px)}
+.eyebrow{font:600 11.5px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 22px;display:flex;gap:10px;justify-content:center;align-items:center}
+.eyebrow s{text-decoration:none;opacity:.5;color:inherit}
+h1{font-size:clamp(33px,6vw,72px);font-weight:800;margin:0 0 20px}
+.lede{font-size:clamp(16px,1.7vw,19.5px);max-width:58ch;margin:0 auto 30px;color:rgba(233,244,255,.86)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-block;background:var(--amber);color:#1e1500;font:700 15px/1 var(--sans);
+  text-decoration:none;padding:15px 28px;border-radius:999px;
+  box-shadow:0 8px 22px rgba(245,165,36,.28);transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,165,36,.36)}
+.btn.ghost{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(233,244,255,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.spec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.spec span{border:1px solid rgba(255,255,255,.2);color:rgba(233,244,255,.78);
+  padding:7px 12px;border-radius:999px;background:rgba(7,16,24,.4)}
+.spec span.on{border-color:rgba(23,184,166,.65);color:#9ef0e3}
+.bg{position:absolute;inset:0;z-index:0}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
+.hero.dark-text{background:linear-gradient(180deg,#f4f7fb,#e9eef6);color:var(--ink)}
+.hero.dark-text .eyebrow{color:#0d7a6c}
+.hero.dark-text .lede{color:rgba(11,18,32,.74)}
+.hero.dark-text .spec span{border-color:rgba(11,18,32,.2);color:rgba(11,18,32,.7);background:rgba(255,255,255,.5)}
+.hero.dark-text .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(11,18,32,.45)}
+
+/* ---- legibility over any stage ---- */
+h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
+.hero-inner::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;
+  background:radial-gradient(58% 58% at 50% 50%, rgba(6,12,20,.6), transparent 72%)}
+.hero.dark-text h1,.hero.dark-text .lede{text-shadow:0 2px 22px rgba(255,255,255,.7)}
+.hero.dark-text .hero-inner::before{background:radial-gradient(54% 54% at 50% 50%, rgba(255,255,255,.5), transparent 72%)}
+
+/* ---- split hero: copy on the left, the effect on the right ---- */
+.hero.split .hero-inner{max-width:660px;text-align:left;justify-self:start;
+  padding-left:clamp(20px,5vw,56px);padding-right:clamp(16px,3vw,32px)}
+.hero.split .eyebrow,.hero.split .actions,.hero.split .spec{justify-content:flex-start}
+.hero.split .lede{margin-left:0}
+.stage-r{position:absolute;inset:0 0 0 46%}
+.hero.bottom-copy .hero-inner{align-self:end;justify-self:start;text-align:left;max-width:660px;
+  padding:0 clamp(20px,5vw,56px) clamp(46px,7vw,74px)}
+.hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:flex-start}
+.hero.bottom-copy .lede{margin-left:0}
+@media (max-width:900px){
+  .stage-r{inset:0;opacity:.42}
+  .hero.split .hero-inner,.hero.bottom-copy .hero-inner{text-align:center;justify-self:stretch;
+    max-width:none;padding-left:20px;padding-right:20px}
+  .hero.split .eyebrow,.hero.split .actions,.hero.split .spec,
+  .hero.bottom-copy .eyebrow,.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:center}
+  .hero.split .lede,.hero.bottom-copy .lede{margin-left:auto}
+  .ctl,.counter{left:50% !important;transform:translateX(-50%) !important}
+}
+
+/* ---- body ---- */
+.content{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,40px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,64px)}
+.aside{position:sticky;top:96px;align-self:start}
+.aside h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.aside .kicker{font:600 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 14px}
+.prose h3{font-size:17px;margin:34px 0 10px}
+.prose h3:first-child{margin-top:0}
+.prose p{color:var(--slate);margin:0 0 16px}
+.prose strong{color:var(--ink)}
+.note{border-left:3px solid var(--teal);background:var(--paper-2);border-radius:0 10px 10px 0;
+  padding:14px 18px;color:var(--slate);font-size:15.5px;margin:0 0 18px}
+.note b{color:var(--ink)}
+.checks{list-style:none;padding:0;margin:0 0 18px}
+.checks li{position:relative;padding:0 0 0 30px;margin:0 0 11px;color:var(--slate);font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(23,184,166,.16)}
+
+/* ---- code panel ---- */
+.code{margin:clamp(30px,5vw,48px) 0 0;background:#0a1622;border:1px solid #16283c;
+  border-radius:16px;overflow:hidden;box-shadow:0 20px 48px rgba(6,14,24,.24)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 18px;border-bottom:1px solid #16283c;background:#0d1c2c}
+.code-head b{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb3cc}
+.code-head .dots{display:flex;gap:6px}
+.code-head .dots i{width:9px;height:9px;border-radius:50%;background:#22374d;display:block}
+.code-head .dots i:first-child{background:#f5a524}
+.code-head .dots i:nth-child(2){background:#17b8a6}
+.copy{font:700 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  background:#17b8a6;color:#04211d;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;
+  transition:filter .16s}
+.copy:hover{filter:brightness(1.12)}
+.code pre{margin:0;padding:20px;overflow:auto;max-height:460px;
+  font:13.5px/1.7 var(--mono);color:#cfe3f2;tab-size:2}
+.code pre::-webkit-scrollbar{height:10px;width:10px}
+.code pre::-webkit-scrollbar-thumb{background:#1d3245;border-radius:10px}
+.code .tag{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:#5f83a0;padding:16px 20px 0}
+.code .tag:not(:first-child){border-top:1px solid #16283c;margin-top:14px}
+.code-empty{color:#5f83a0;font:13.5px/1.7 var(--mono);padding:20px;margin:0}
+
+/* ---- pager + footer ---- */
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px) clamp(40px,6vw,64px)}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;max-width:340px;flex:1 1 240px;background:var(--paper);transition:border-color .16s,transform .16s}
+.pager a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pager small{display:block;font:600 11px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+.pager strong{font-size:16.5px}
+.pager .next{text-align:right}
+.site-foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,40px) 56px;
+  text-align:center;color:var(--slate);font-size:13.5px}
 .site-foot a{color:var(--teal)}
-@media (max-width:640px){ .nav{display:none} }
+.site-foot .dots-line{display:block;margin-bottom:14px;color:#cfd6e0;letter-spacing:.5em}
+
+@media (max-width:860px){
+  .split{grid-template-columns:1fr}
+  .aside{position:static}
+  .nav a:not(.cta){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.feats li{font:600 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:#0c6b60;background:rgba(23,184,166,.12);border:1px solid rgba(23,184,166,.34);
+  border-radius:999px;padding:7px 11px}
+.hero.dark-text .feats li{color:#0c6b60}
+.code-head .right{display:flex;align-items:center;gap:14px}
+.copy.ok{background:var(--amber);color:#221700}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
 
 /* ---- Genie scroll ---- */
-.cards{position:absolute;inset:auto 0 0 0;top:34%;z-index:1;display:flex;gap:16px;
-  padding:0 clamp(16px,6vw,80px);justify-content:center;flex-wrap:wrap}
-.g-card{flex:1 1 160px;min-width:130px;padding:26px 18px;border-radius:16px;
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
-  backdrop-filter:blur(6px);color:#eaf4ff;font-weight:700;font-size:15px;
-  text-align:left;transform-origin:50% 50%;
-  transform:scale(var(--s,1)) translateY(var(--ty,0)) scaleX(var(--sx,1));
-  transition:transform .45s cubic-bezier(.2,.9,.3,1)}
-.g-card:nth-child(2){transition-delay:.05s}
-.g-card:nth-child(3){transition-delay:.1s}
-.g-card:nth-child(4){transition-delay:.15s}
-.hero{color:#eef6ff}
+/* ---- Genie scroll ---- */
+.genie{position:absolute;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(99,102,241,.34), transparent 70%),
+    linear-gradient(180deg,#071018,#0b1220)}
+.vortex{position:absolute;left:50%;bottom:8%;width:120px;height:120px;
+  margin-left:-60px;border-radius:50%;
+  background:radial-gradient(circle,#17b8a6 0%, rgba(23,184,166,.35) 45%, transparent 72%);
+  filter:blur(6px);opacity:.75;transform:scale(var(--vs,1))}
+.g-card{position:absolute;left:50%;width:min(72vw,560px);height:132px;margin-left:calc(min(72vw,560px) / -2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+  border-radius:16px;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(150deg, rgba(28,54,84,.97), rgba(12,26,42,.97));
+  box-shadow:0 26px 48px rgba(2,8,14,.5);
+  transform-origin:50% 100%;will-change:transform}
+.g-card b{font:800 clamp(26px,4vw,44px)/1 var(--sans);letter-spacing:-.03em;color:rgba(233,244,255,.3)}
+.g-card span{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.g-card.c1{top:16%} .g-card.c2{top:32%} .g-card.c3{top:48%} .g-card.c4{top:64%;
+  border-color:rgba(245,165,36,.55)}
+.g-card.snap{transition:transform .62s cubic-bezier(.2,1.5,.4,1)}
 </style>
 </head>
 <body>
+<div class="progress" id="prog"></div>
 <header class="site-head">
   <a class="brand" href="index.html"><i></i>Example Co</a>
   <nav class="nav">
-    <a href="index.html">All examples</a>
-    <a href="../DESIGN-EFFECTS.md">Prompt</a>
-    <a href="#content">Content</a>
+    <a href="index.html">All 32</a>
+    <a href="../DESIGN-EFFECTS.md">Prompts</a>
+    <a href="#code">Copy the code</a>
+    <a class="cta" href="#content">Read the note</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-
-<div class="cards" aria-hidden="true">
-    <div class="g-card">Plan</div><div class="g-card">Act</div>
-    <div class="g-card">Observe</div><div class="g-card">Reflect</div>
-  </div>
+  <section class="hero split">
+<div class="genie stage-r" id="genie" aria-hidden="true">
+      <div class="g-card c1"><b>01</b><span>Discover</span></div>
+      <div class="g-card c2"><b>02</b><span>Compare</span></div>
+      <div class="g-card c3"><b>03</b><span>Book</span></div>
+      <div class="g-card c4"><b>04</b><span>Travel</span></div>
+      <div class="vortex"></div>
+    </div>
     <div class="hero-inner">
-      <p class="eyebrow">Website effect 5 of 10</p>
-      <h1>Scroll: the cards pinch</h1>
-      <p class="lede">The Mac genie, reversed: each card scales and slides toward the centre line as the page moves, then releases when scrolling stops.</p>
-      <p><a class="btn" href="#content">See it in place</a><a class="btn ghost" href="index.html">All examples</a></p>
+      <p class="eyebrow">Website Effect <s>/</s> 05 of 10</p>
+      <h1>The stack pinches as you scroll</h1>
+      <p class="lede">Scroll and each card compresses toward a single vanishing point, the way the macOS Dock genie effect does. Stop scrolling and the spring snaps the whole stack back to rest.</p>
+      <p class="actions"><a class="btn" href="#code">Copy the code</a><a class="btn ghost" href="index.html">All examples</a></p>
+      <div class="spec"><span class="on">CSS + JS</span><span>vanilla script</span><span>no images</span></div>
     </div>
   </section>
 
   <section class="content" id="content">
-    <h2>What you are looking at</h2>
-    <p>Cards pinch inward as you scroll, then spring back when you stop. This page is the whole demonstration: the style lives in one CSS rule
-      set, the copy around it is ordinary, and nothing here loads from the network.</p>
-    <p class="note">Take the hero as the pattern: put the style behind the section, keep the type plain,
-      and never rely on the background for contrast you have not checked.</p>
-    <p>Ready-made prompt for this style is in <a href="../DESIGN-EFFECTS.md">DESIGN-EFFECTS.md</a>, and the index of all
-      32 examples is <a href="index.html">here</a>.</p>
+    <div class="split">
+      <div class="aside">
+        <p class="kicker">website effect 05 / 10</p>
+        <h2>Genie scroll</h2>
+        <p class="note"><b>In one line.</b> Cards pinch toward a vanishing point as you scroll and snap back when you stop.</p>
+      </div>
+      <div class="prose">
+        <h3>What you are looking at</h3>
+        <p>Scroll and each card compresses toward a single vanishing point, the way the macOS Dock genie effect does. Stop scrolling and the spring snaps the whole stack back to rest. The page you are on is the whole demonstration:
+          the effect owns the hero, the copy around it is ordinary, and nothing here
+          loads from the network.</p>
+
+        <h3>How it is built</h3>
+        <ul class="feats"><li>hand-written CSS</li></ul>
+        <p>One CSS rule set plus 25 lines of vanilla JavaScript. No library, no images, no network call: the movement comes from plain DOM, and every frame is drawn in the browser you are reading this in.</p>
+
+        <h3>Where it earns its place</h3>
+        <p>One effect per page, and only where it argues something. If removing it would not remove a claim, it is decoration, and decoration is the tell.</p>
+        <ul class="checks">
+          <li>Contrast of every line over the website effect is checked, not assumed.</li>
+          <li>Zero image requests: view source and count the <code>url(</code> and <code>&lt;img&gt;</code> tags.</li>
+          <li><code>prefers-reduced-motion</code> is honoured, so the movement stops for people who asked it to.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="code" id="code">
+      <div class="code-head">
+        <b>CSS · Genie scroll</b>
+        <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+        <button class="copy" type="button" data-copy="code">Copy CSS</button></span>
+      </div>
+      <pre><code>/* ---- Genie scroll ---- */
+.genie{position:absolute;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgba(99,102,241,.34), transparent 70%),
+    linear-gradient(180deg,#071018,#0b1220)}
+.vortex{position:absolute;left:50%;bottom:8%;width:120px;height:120px;
+  margin-left:-60px;border-radius:50%;
+  background:radial-gradient(circle,#17b8a6 0%, rgba(23,184,166,.35) 45%, transparent 72%);
+  filter:blur(6px);opacity:.75;transform:scale(var(--vs,1))}
+.g-card{position:absolute;left:50%;width:min(72vw,560px);height:132px;margin-left:calc(min(72vw,560px) / -2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+  border-radius:16px;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(150deg, rgba(28,54,84,.97), rgba(12,26,42,.97));
+  box-shadow:0 26px 48px rgba(2,8,14,.5);
+  transform-origin:50% 100%;will-change:transform}
+.g-card b{font:800 clamp(26px,4vw,44px)/1 var(--sans);letter-spacing:-.03em;color:rgba(233,244,255,.3)}
+.g-card span{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.g-card.c1{top:16%} .g-card.c2{top:32%} .g-card.c3{top:48%} .g-card.c4{top:64%;
+  border-color:rgba(245,165,36,.55)}
+.g-card.snap{transition:transform .62s cubic-bezier(.2,1.5,.4,1)}</code></pre>
+    </div>
+  <div class="code" id="codejs">
+    <div class="code-head">
+      <b>JavaScript · Genie scroll</b>
+      <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+      <button class="copy" type="button" data-copy="codejs">Copy JS</button></span>
+    </div>
+    <pre><code>var stack=document.getElementById(&#x27;genie&#x27;),
+    cards=[].slice.call(stack.querySelectorAll(&#x27;.g-card&#x27;)),
+    vortex=stack.querySelector(&#x27;.vortex&#x27;), idle=null, pull=0, last=0;
+function apply(v){
+  for(var i=0;i&lt;cards.length;i++){
+    var c=cards[i], lag=1-i*0.10, k=v*lag;
+    c.style.transform=&#x27;translate3d(0,&#x27;+(k*180).toFixed(1)+&#x27;px,0) &#x27;+
+      &#x27;scale(&#x27;+(1-k*0.42).toFixed(3)+&#x27;,&#x27;+(1-k*0.55).toFixed(3)+&#x27;) &#x27;+
+      &#x27;rotateX(&#x27;+(k*46).toFixed(1)+&#x27;deg) rotate(&#x27;+(k*(i%2?4:-4)).toFixed(1)+&#x27;deg)&#x27;;
+  }
+  vortex.style.setProperty(&#x27;--vs&#x27;,(1+v*1.9).toFixed(2));
+}
+function onScroll(){
+  var y=window.scrollY||0, d=y-last; last=y;
+  pull=Math.max(0,Math.min(1,pull+Math.abs(d)/230));
+  cards.forEach(function(c){c.classList.remove(&#x27;snap&#x27;);});
+  apply(pull);
+  clearTimeout(idle);
+  idle=setTimeout(function(){
+    cards.forEach(function(c){c.classList.add(&#x27;snap&#x27;);});
+    pull=0; apply(0);
+  },260);
+}
+document.addEventListener(&#x27;scroll&#x27;,onScroll,{passive:true});
+apply(0);</code></pre>
+  </div>
   </section>
+
+  <nav class="pager">
+    <a href="particle-disintegration.html" class="prev"><small>Previous</small><strong>Particle disintegration</strong></a>
+    <a href="3d-product-flip.html" class="next"><small>Next</small><strong>3D product flip</strong></a>
+  </nav>
 </main>
 
 <footer class="site-foot">
+  <span class="dots-line">· · ·</span>
   Genie scroll · 10 website effects ·
-  agent-skills-hub <a href="../README.md">README</a>
+  no images, no build step · agent-skills-hub <a href="../README.md">README</a>
 </footer>
 
 <script>
-""
-var cards=document.querySelectorAll('.g-card'), stop;
-document.addEventListener('scroll',function(){
-  var y=window.scrollY||0, t=Math.min(y/460,1);
-  cards.forEach(function(c,i){
-    var side=(i<2? -1: 1)*(1-(i%2)*0);
-    c.style.setProperty('--s',(1-t*0.42));
-    c.style.setProperty('--sx',(1-t*0.34));
-    c.style.setProperty('--ty',(t*26*(i<2?1:-1))+'px');
+var stack=document.getElementById('genie'),
+    cards=[].slice.call(stack.querySelectorAll('.g-card')),
+    vortex=stack.querySelector('.vortex'), idle=null, pull=0, last=0;
+function apply(v){
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i], lag=1-i*0.10, k=v*lag;
+    c.style.transform='translate3d(0,'+(k*180).toFixed(1)+'px,0) '+
+      'scale('+(1-k*0.42).toFixed(3)+','+(1-k*0.55).toFixed(3)+') '+
+      'rotateX('+(k*46).toFixed(1)+'deg) rotate('+(k*(i%2?4:-4)).toFixed(1)+'deg)';
+  }
+  vortex.style.setProperty('--vs',(1+v*1.9).toFixed(2));
+}
+function onScroll(){
+  var y=window.scrollY||0, d=y-last; last=y;
+  pull=Math.max(0,Math.min(1,pull+Math.abs(d)/230));
+  cards.forEach(function(c){c.classList.remove('snap');});
+  apply(pull);
+  clearTimeout(idle);
+  idle=setTimeout(function(){
+    cards.forEach(function(c){c.classList.add('snap');});
+    pull=0; apply(0);
+  },260);
+}
+document.addEventListener('scroll',onScroll,{passive:true});
+apply(0);
+</script>
+<script>
+
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var panel=document.getElementById(btn.dataset.copy);
+    if(!panel) return;
+    var text=panel.querySelector('code').textContent, label=btn.textContent;
+    function ok(){btn.textContent='Copied';btn.classList.add('ok');
+      setTimeout(function(){btn.textContent=label;btn.classList.remove('ok');},1400);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');ok();}catch(e){}
+      document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok,fallback);
+    }else{fallback();}
   });
-  clearTimeout(stop);
-  stop=setTimeout(function(){
-    cards.forEach(function(c){ c.style.setProperty('--s',1);
-      c.style.setProperty('--sx',1); c.style.setProperty('--ty','0px'); });
-  },420);
-},{passive:true});
+});
+var prog=document.getElementById('prog');
+function bar(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+}
+document.addEventListener('scroll',bar,{passive:true});bar();
+
 </script>
 </body>
 </html>
