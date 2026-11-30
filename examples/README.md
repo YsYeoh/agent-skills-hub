@@ -6,6 +6,9 @@ effect in `DESIGN-EFFECTS.md`.
 There is a second set in [`ux/`](ux/README.md): 19 before/after rigs, one per principle in
 `UX-PRINCIPLES.md`, each measuring its own difference in the browser.
 
+A third set lives in [`launch/`](launch/README.md): 17 live launch video presets, one per item in
+`LAUNCH-PRESETS.md`, each running on a mock product UI with a measured readout.
+
 ## Open one
 
 No server needed. Double-click a file, or:

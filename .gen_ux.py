@@ -1868,7 +1868,8 @@ def page(s, prev_s, next_s):
   <a class="brand" href="index.html"><i></i>UX Lab</a>
   <nav class="nav">
     <a href="index.html">All 19</a>
-    <a href="../UX-PRINCIPLES.md">The doc</a>
+    <a href="../../UX-PRINCIPLES.md">The doc</a>
+    <a href="../launch/index.html">Launch presets</a>
     <a href="#code">Copy the code</a>
     <a class="cta" href="#rig">Run the demo</a>
   </nav>
@@ -1973,7 +1974,7 @@ def page(s, prev_s, next_s):
 <footer class="site-foot">
   <span class="dots-line">· · ·</span>
   Principle {n} of 19 &middot; UX &amp; animation &middot; before/after rig, measured readouts, no images &middot;
-  agent-skills-hub <a href="../README.md">README</a>
+  agent-skills-hub <a href="../../README.md">README</a>
 </footer>
 <script>
 {BOOT_JS.strip()}
@@ -2069,9 +2070,10 @@ def index():
   <a class="brand" href="index.html"><i></i>UX Lab</a>
   <nav class="nav">
     <a href="index.html">All 19</a>
-    <a href="../DESIGN-EFFECTS.md">Effects</a>
-    <a href="../DESIGN-KEYWORDS.md">Backgrounds</a>
-    <a class="cta" href="../UX-PRINCIPLES.md">The doc</a>
+    <a href="../../DESIGN-EFFECTS.md">Effects</a>
+    <a href="../../DESIGN-KEYWORDS.md">Backgrounds</a>
+    <a href="../launch/index.html">Launch presets</a>
+    <a class="cta" href="../../UX-PRINCIPLES.md">The doc</a>
   </nav>
 </header>
 
@@ -2083,7 +2085,7 @@ def index():
       <p class="lede">One live before/after rig per principle, from the reel {html.escape(SOURCE)}.
         Each page runs the same markup twice: once the way it is usually built, once the way the
         principle asks for, with a readout that measures the difference in your browser.</p>
-      <p class="actions"><a class="btn" href="#grid">Open a rig</a><a class="btn ghost" href="../UX-PRINCIPLES.md">Read the doc</a></p>
+      <p class="actions"><a class="btn" href="#grid">Open a rig</a><a class="btn ghost" href="../../UX-PRINCIPLES.md">Read the doc</a></p>
       <div class="spec"><span class="on">19 pages</span><span>before / after</span><span>no images</span><span>no build step</span></div>
     </div>
   </section>
@@ -2113,7 +2115,7 @@ def index():
           library appears anywhere in the set.</p>
         <h3>Where they came from</h3>
         <p>Names, captions and before/after labels are transcribed from the reel and its frames, not
-          paraphrased from memory. <a href="../UX-PRINCIPLES.md">The doc</a> records the source, the
+          paraphrased from memory. <a href="../../UX-PRINCIPLES.md">The doc</a> records the source, the
           grouping and the rules for using them together with the backgrounds and effects sets.</p>
         <ul class="checks">
           <li>No <code>&lt;img&gt;</code>, no <code>url(</code>, no data URI, no font or script fetched over the network.</li>
@@ -2126,14 +2128,14 @@ def index():
 
   <nav class="pager">
     <a href="../index.html" class="prev"><small>Back</small><strong>All 32 website examples</strong></a>
-    <a href="../UX-PRINCIPLES.md" class="next"><small>The doc</small><strong>UX-PRINCIPLES.md</strong></a>
+    <a href="../../UX-PRINCIPLES.md" class="next"><small>The doc</small><strong>UX-PRINCIPLES.md</strong></a>
   </nav>
 </main>
 
 <footer class="site-foot">
   <span class="dots-line">· · ·</span>
   19 UX &amp; animation principles &middot; before/after rigs, measured readouts, no images &middot;
-  agent-skills-hub <a href="../README.md">README</a>
+  agent-skills-hub <a href="../../README.md">README</a>
 </footer>
 <script>
 var prog=document.getElementById('prog');
@@ -2181,6 +2183,28 @@ xdg-open examples/ux/index.html  # Linux
 | # | Principle | Reel caption |
 |---|---|---|
 %s
+
+## How they were checked
+
+These 19 pages are part of the same Impeccable pass as the other 34 (`npx impeccable detect
+examples/`), which started at 559 findings and now returns 0. What it changed on the rigs:
+
+- the principle label above each `<h1>` is gone; the count and theme now sit in a plain line
+  under the `<h2>`.
+- the stage stopped being a card. It is a full-width surface with a rule top and bottom, so
+  the demo's own card is the only card on the page instead of a card inside a card. That
+  cleared ten nested-container findings at once.
+- navy elevation on the dark hero became neutral, and the amber glow on the Fitts target and
+  the von Restorff badge went the same way.
+- readout labels, captions and axis ticks came up to a 12px floor, and the greys moved from
+  2.6:1 to 5.4:1 against their own panel.
+- the `Interruptible motion` tab now paints its own navy, so white-on-navy is measured
+  against navy rather than against the bar behind it.
+- readout placeholders use `…`, not an em dash.
+
+Two rules are waived in-file, both on `em-dash-overuse`: the detector counts the CSS
+custom-property tokens inside the `<pre>` source panel as em dashes, so those two pages
+report 8 to 29 while their prose carries none. The reason is written into each file.
 
 ## Regenerating
 

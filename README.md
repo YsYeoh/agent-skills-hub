@@ -26,6 +26,11 @@ principles of UX & animation (exaggeration, Doherty threshold, Fitts's law, freq
 peak-end rule…), each with its verbatim caption, its before→after labels and a live before/after rig
 in [`examples/ux/`](examples/ux/index.html) whose readout measures the difference in your browser.
 
+**Showing a product in motion?** See [`LAUNCH-PRESETS.md`](LAUNCH-PRESETS.md) for 17 launch video
+presets (laptop push-in, kinetic headline, cursor tag, split-screen reveal, screen orbit…), each with
+its own line, its timing recipe and a live page in [`examples/launch/`](examples/launch/index.html)
+where the preset runs on a mock product UI and the readout measures it.
+
 **Building a whole site?** Start from [`authored/website-starter`](authored/website-starter/SKILL.md):
 a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist
 covering SEO, AEO, legal pages, accessibility, performance and security.

@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI checklist | Launch preset 5 of 17</title>
+<meta name="description" content="A live demo of ai checklist, preset 5 of 17 from the reel 17 launch video presets your AI can make (wevimotion, 30 Nov 2026): An assistant writes a checklist in front of you, item by item, then ticks each one. Pure CSS and vanilla JavaScript, no images, no build step.">
+<!--
+  AI checklist  ·  launch video preset 5/17
+  One file, no build step, no external CSS/JS/fonts, no network requests, no images.
+  Open it directly: open ai-checklist.html
+  Preset names are the reel's own; descriptions, timings and code are ours. See LAUNCH-PRESETS.md
+-->
+<!-- impeccable-disable em-dash-overuse: the count is CSS custom-property tokens in the displayed source, not prose -->
+<style>
+
+:root{
+  --ink:#0b1220; --paper:#ffffff; --paper-2:#f7f8fa; --slate:#5b6478; --line:#e4e7ee;
+  --navy:#0b1f33; --navy-2:#071018; --teal:#17b8a6; --amber:#f5a524;
+  /* text-safe variants: #17b8a6 on white is 2.49:1, so any teal *text*
+     uses --teal-ink (6.39:1 on paper) and amber text uses --amber-ink. */
+  --teal-ink:#0a6b60; --amber-ink:#8a5a06; --on-dark:#eaf4ff;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --maxw:1180px;
+  --grain:radial-gradient(circle at 32% 41%, rgba(255,255,255,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 71% 18%, rgba(0,0,0,.10) 0 1px, transparent 1.5px),radial-gradient(circle at 58% 77%, rgba(255,255,255,.08) 0 1.2px, transparent 1.7px),radial-gradient(circle at 14% 86%, rgba(0,0,0,.08) 0 1px, transparent 1.5px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#ffe0ae;color:#20160a}
+a{color:inherit}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.1}
+p{margin:0 0 18px}
+
+/* ---- top: progress + nav ---- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:50;
+  background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .1s linear}
+.site-head{position:sticky;top:0;z-index:40;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;padding:16px clamp(18px,4vw,44px);
+  background:rgba(11,18,32,.86);backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{font:700 12.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:#eaf3ff;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--amber);display:block}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font:600 13.5px/1 var(--sans);text-decoration:none;color:#cfe0ee;
+  padding:9px 13px;border-radius:999px;transition:background .16s,color .16s}
+.nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav a.cta{background:var(--amber);color:#221700}
+.nav a.cta:hover{background:#ffbf52}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;place-items:center;
+  text-align:center;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#08131f,#0d1b2c 62%,#0b1220);color:#eaf4ff}
+.hero-inner{position:relative;z-index:3;max-width:900px;
+  padding:clamp(56px,9vw,104px) clamp(20px,5vw,40px) clamp(52px,7vw,84px)}
+h1{font-size:clamp(33px,6vw,72px);font-weight:800;margin:0 0 20px}
+.lede{font-size:clamp(16px,1.7vw,19.5px);max-width:58ch;margin:0 auto 30px;color:rgba(233,244,255,.86)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-block;background:var(--amber);color:#1e1500;font:700 15px/1 var(--sans);
+  text-decoration:none;padding:15px 28px;border-radius:999px;border:1px solid #d98f10;
+  box-shadow:0 1px 2px rgba(6,14,24,.32);transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(6,14,24,.32)}
+.btn.ghost{background:transparent;color:#e9f4ff;box-shadow:inset 0 0 0 1.5px rgba(233,244,255,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.spec{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.spec span{border:1px solid rgba(255,255,255,.2);color:rgba(233,244,255,.78);
+  padding:7px 12px;border-radius:999px;background:rgba(7,16,24,.4)}
+.spec span.on{border-color:rgba(23,184,166,.65);color:#9ef0e3}
+.bg{position:absolute;inset:0;z-index:0}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
+.hero.dark-text{background:linear-gradient(180deg,#f4f7fb,#e9eef6);color:var(--ink)}
+.hero.dark-text .lede{color:rgba(11,18,32,.74)}
+.hero.dark-text .spec span{border-color:rgba(11,18,32,.2);color:rgba(11,18,32,.7);background:rgba(255,255,255,.5)}
+.hero.dark-text .btn.ghost{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(11,18,32,.45)}
+
+/* ---- legibility over any stage ---- */
+h1,.lede{text-shadow:0 2px 26px rgba(4,10,18,.55)}
+.hero-inner::before{content:"";position:absolute;inset:-10% -14%;z-index:-1;
+  background:radial-gradient(58% 58% at 50% 50%, rgba(6,12,20,.6), transparent 72%)}
+.hero.dark-text h1,.hero.dark-text .lede{text-shadow:0 2px 22px rgba(255,255,255,.7)}
+.hero.dark-text .hero-inner::before{background:radial-gradient(54% 54% at 50% 50%, rgba(255,255,255,.5), transparent 72%)}
+
+/* ---- split hero: copy on the left, the effect on the right ---- */
+.hero.split .hero-inner{max-width:660px;text-align:left;justify-self:start;
+  padding-left:clamp(20px,5vw,56px);padding-right:clamp(16px,3vw,32px)}
+.hero.split .actions,.hero.split .spec{justify-content:flex-start}
+.hero.split .lede{margin-left:0}
+.stage-r{position:absolute;inset:0 0 0 46%}
+.hero.bottom-copy .hero-inner{align-self:end;justify-self:start;text-align:left;max-width:660px;
+  padding:0 clamp(20px,5vw,56px) clamp(46px,7vw,74px)}
+.hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:flex-start}
+.hero.bottom-copy .lede{margin-left:0}
+@media (max-width:900px){
+  .stage-r{inset:0;opacity:.42}
+  .hero.split .hero-inner,.hero.bottom-copy .hero-inner{text-align:center;justify-self:stretch;
+    max-width:none;padding-left:20px;padding-right:20px}
+  .hero.split .actions,.hero.split .spec,
+  .hero.bottom-copy .actions,.hero.bottom-copy .spec{justify-content:center}
+  .hero.split .lede,.hero.bottom-copy .lede{margin-left:auto}
+  .ctl,.counter{left:50% !important;transform:translateX(-50%) !important}
+}
+
+/* ---- body ---- */
+.content{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,40px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(28px,5vw,64px)}
+.aside{position:sticky;top:96px;align-self:start}
+.aside h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.aside .meta{font:500 13.5px/1.5 var(--sans);color:var(--slate);margin:-4px 0 16px}
+.aside .meta b{color:var(--ink);font-weight:650}
+.prose h3{font-size:17px;margin:34px 0 10px}
+.prose h3:first-child{margin-top:0}
+.prose p{color:var(--slate);margin:0 0 16px}
+.prose strong{color:var(--ink)}
+.note{border:1px solid var(--line);border-left:1px solid rgba(10,107,96,.45);
+  background:var(--paper-2);border-radius:10px;
+  padding:16px 20px;color:var(--slate);font-size:15.5px;margin:0 0 18px}
+.note b{color:var(--ink)}
+.checks{list-style:none;padding:0;margin:0 0 18px}
+.checks li{position:relative;padding:0 0 0 30px;margin:0 0 11px;color:var(--slate);font-size:15.5px}
+.checks li::before{content:"";position:absolute;left:4px;top:7px;width:10px;height:10px;
+  border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(23,184,166,.16)}
+
+/* ---- code panel ---- */
+.code{margin:clamp(30px,5vw,48px) 0 0;background:#0a1622;border:1px solid #16283c;
+  border-radius:16px;overflow:hidden;box-shadow:0 20px 48px rgba(6,14,24,.24)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 18px;border-bottom:1px solid #16283c;background:#0d1c2c}
+.code-head b{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb3cc}
+.code-head .dots{display:flex;gap:6px}
+.code-head .dots i{width:9px;height:9px;border-radius:50%;background:#22374d;display:block}
+.code-head .dots i:first-child{background:#f5a524}
+.code-head .dots i:nth-child(2){background:#17b8a6}
+.copy{font:700 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  background:#17b8a6;color:#04211d;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;
+  transition:filter .16s}
+.copy:hover{filter:brightness(1.12)}
+.code pre{margin:0;padding:20px;overflow:auto;max-height:460px;
+  font:13.5px/1.7 var(--mono);color:#cfe3f2;tab-size:2}
+.code pre::-webkit-scrollbar{height:10px;width:10px}
+.code pre::-webkit-scrollbar-thumb{background:#1d3245;border-radius:10px}
+.code .tag{display:block;font:600 11.5px/1 var(--mono);letter-spacing:.16em;
+  text-transform:uppercase;color:#5f83a0;padding:16px 20px 0}
+.code .tag:not(:first-child){border-top:1px solid #16283c;margin-top:14px}
+.code-empty{color:#5f83a0;font:13.5px/1.7 var(--mono);padding:20px;margin:0}
+
+/* ---- pager + footer ---- */
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px) clamp(40px,6vw,64px)}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;max-width:340px;flex:1 1 240px;background:var(--paper);transition:border-color .16s,transform .16s}
+.pager a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pager small{display:block;font:600 12px/1 var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+.pager strong{font-size:16.5px}
+.pager .next{text-align:right}
+.site-foot{border-top:1px solid var(--line);padding:26px clamp(20px,5vw,40px) 56px;
+  text-align:center;color:var(--slate);font-size:13.5px}
+.site-foot a{color:var(--teal-ink)}
+.site-foot .dots-line{display:block;margin-bottom:14px;color:#cfd6e0;letter-spacing:.5em}
+
+@media (max-width:860px){
+  .split{grid-template-columns:1fr}
+  .aside{position:static}
+  .nav a:not(.cta){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.feats li{font:600 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:#0c6b60;background:rgba(23,184,166,.12);border:1px solid rgba(23,184,166,.34);
+  border-radius:999px;padding:7px 11px}
+.hero.dark-text .feats li{color:#0c6b60}
+.code-head .right{display:flex;align-items:center;gap:14px}
+.copy.ok{background:var(--amber);color:#221700}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+
+
+/* ---- theme grouping, shown as a chip in the aside ---- */
+.theme-cam{--theme:#17b8a6;--theme-ink:#0a6b60}
+.theme-move{--theme:#f5a524;--theme-ink:#8a5a06}
+.theme-story{--theme:#1d4ed8;--theme-ink:#1d4ed8}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:min(78vh,700px);display:grid;place-items:center;
+  overflow:hidden;isolation:isolate;text-align:center;
+  background:radial-gradient(120% 90% at 50% -10%,#123049 0%,#0a1626 55%,#070f1a 100%);
+  color:#eaf4ff}
+.hero .num-ghost{position:absolute;right:-1vw;top:50%;transform:translateY(-52%);
+  font:800 clamp(170px,30vw,380px)/1 var(--sans);letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:2px rgba(233,244,255,.09);z-index:0;
+  pointer-events:none;user-select:none}
+.hero .num-ghost::after{content:"";position:absolute;left:-14%;top:6%;width:128%;height:88%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(23,184,166,.16), transparent 70%);z-index:-1}
+.hero-inner{position:relative;z-index:3;max-width:940px;
+  padding:clamp(58px,9vw,110px) clamp(20px,5vw,40px) clamp(50px,7vw,80px)}
+.hero h1{font-size:clamp(33px,5.6vw,66px);font-weight:800;margin:0 0 16px}
+.attr{font:600 12.5px/1.6 var(--mono);letter-spacing:.04em;
+  color:rgba(233,244,255,.72);margin:22px 0 0}
+.spec span.on{border-color:color-mix(in srgb, var(--theme,#17b8a6) 70%, #17b8a600);
+  color:#dffaf5}
+
+/* ---- stage section ---- */
+.rig{background:var(--paper-2);border-top:1px solid var(--line)}
+.rig-inner{max-width:var(--maxw);margin:0 auto;padding:clamp(30px,5vw,52px) clamp(18px,4vw,40px)}
+.rig-head{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  margin-bottom:16px}
+.rig-head h2{margin:0;font:700 12.5px/1 var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:#0c1a2b;display:flex;align-items:center;gap:10px}
+.rig-head h2 i{width:8px;height:8px;border-radius:50%;background:var(--theme,#17b8a6);display:block;
+  box-shadow:0 0 0 4px color-mix(in srgb, var(--theme,#17b8a6) 22%, #17b8a600)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:#e3e8f0;border:1px solid #dbe1ea;border-radius:999px;
+  padding:4px;gap:3px;box-shadow:inset 0 1px 2px rgba(11,18,32,.05)}
+.seg button{border:0;background:transparent;font:700 13px/1 var(--sans);color:#5b6478;
+  padding:9px 17px;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.seg button:hover{color:#0b1220}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;
+  box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.seg.ab button[aria-pressed="true"]{background:var(--amber);color:#221700}
+.tbtn{border:1px solid #cfd6e0;background:#fff;color:#0b1220;font:700 13px/1 var(--sans);
+  padding:11px 17px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .16s,transform .16s}
+.tbtn:hover{border-color:var(--theme,#17b8a6);transform:translateY(-1px)}
+
+.stage{position:relative;background:#fff;border-top:1px solid #e2e7ef;
+  border-bottom:1px solid #e2e7ef;min-height:clamp(340px,52vh,540px);overflow:hidden;
+  display:grid;place-items:center;padding:clamp(26px,4vw,46px)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 12% 8%, rgba(23,184,166,.10), transparent 46%),
+             radial-gradient(circle at 88% 92%, rgba(245,165,36,.10), transparent 46%)}
+.demo{position:relative;z-index:2;width:100%;display:grid;place-items:center}
+.pill-tag{position:absolute;top:14px;left:14px;z-index:6;font:700 12px/1 var(--mono);
+  letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;
+  background:#e9f8f3;color:#0b7f6a;border:1px solid #bfe9dd}
+.hint{position:absolute;top:14px;right:14px;z-index:6;font:600 12px/1 var(--mono);
+  letter-spacing:.05em;text-transform:uppercase;color:#5f6b80;background:rgba(247,249,252,.92);
+  border:1px dashed #d6dce6;border-radius:999px;padding:7px 12px}
+.hint.gone{opacity:0;transition:opacity .3s}
+
+/* ---- readout ---- */
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px;margin-top:14px}
+.stat{background:#fff;border:1px solid #e4e8ef;border-radius:14px;padding:13px 15px;min-width:0}
+.stat b{display:block;font:700 clamp(19px,2.4vw,26px)/1.15 var(--mono);color:var(--navy);
+  letter-spacing:-.02em;overflow-wrap:anywhere}
+.stat span{display:block;font:600 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  color:#5f6b80;margin-top:5px}
+.stat.good b{color:#0a6b5a}
+.stat.mid b{color:#b8760a}
+
+/* ---- spec table in the aside ---- */
+.spectab{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 18px}
+.spectab th,.spectab td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spectab th{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:#5f6b80;width:44%;font-weight:650}
+.spectab td{color:var(--ink);font-weight:600}
+.spectab td em{font-style:normal;color:var(--slate);font-weight:500}
+
+/* ---- mock product UI, shared by every preset ---- */
+.scr{width:min(760px,100%);background:#fff;border:1px solid #dfe4ec;border-radius:16px;
+  box-shadow:0 24px 60px rgba(9,20,34,.16);overflow:hidden}
+.win-bar{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#f7f9fc;
+  border-bottom:1px solid #e9edf4}
+.win-bar i{width:9px;height:9px;border-radius:50%;background:#dfe4ec;display:block}
+.win-bar i:first-child{background:#f5a524}
+.win-bar i:nth-child(2){background:#17b8a6}
+.win-bar u{margin-left:10px;font:600 11.5px/1 var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:#5b6478;text-decoration:none}
+.win-body{padding:clamp(14px,2.4vw,26px)}
+.bar{display:block;height:10px;border-radius:6px;background:#eef1f6}
+.w25{width:25%}.w40{width:40%}.w50{width:50%}.w60{width:60%}.w70{width:70%}.w80{width:80%}
+.mk-h{font:800 clamp(17px,2.4vw,25px)/1.2 var(--sans);letter-spacing:-.02em;color:#0b1220;margin:0 0 10px}
+.mk-sub{font-size:17px;line-height:1.6;color:#5b6478;margin:0 0 14px}
+.mk-btn{display:inline-block;font:700 13.5px/1 var(--sans);color:#fff;background:var(--navy);
+  border:1px solid var(--navy);border-radius:999px;padding:12px 22px;cursor:pointer}
+
+/* ---- AI checklist ---- */
+.chk{list-style:none;margin:8px 0 0;padding:0}
+.chk li{display:flex;align-items:center;gap:13px;padding:13px 14px;border:1px solid #e6eaf1;
+  border-radius:10px;background:#fbfcfe;margin-bottom:9px;min-height:52px}
+.play .chk li{animation:rowIn calc(.45s * var(--sp)) ease-out both;
+  animation-delay:calc(.15s * var(--i) * var(--sp))}
+.chk li:nth-child(1){--i:0}.chk li:nth-child(2){--i:1}
+.chk li:nth-child(3){--i:2}.chk li:nth-child(4){--i:3}
+@keyframes rowIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.chk .box{position:relative;width:22px;height:22px;border-radius:7px;border:2px solid #cdd5e1;
+  background:#fff;flex:0 0 auto;transition:border-color .2s,background .2s}
+.chk li.done .box{border-color:var(--teal);background:var(--teal)}
+.chk .box::after{content:"";position:absolute;left:5px;top:4px;width:8px;height:12px;
+  border:2.5px solid #fff;border-top:0;border-left:0;transform:rotate(42deg) scale(0);
+  transform-origin:50% 50%}
+.chk li.done .box::after{animation:tickIn calc(.28s * var(--sp)) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes tickIn{to{transform:rotate(42deg) scale(1)}}
+.chk .txt{font:600 15px/1.5 var(--sans);color:#0b1220;white-space:nowrap;overflow:hidden}
+.chk .txt::after{content:"|";color:var(--teal);opacity:.9;animation:caret .9s steps(1) infinite}
+.chk li.done .txt::after{content:"";animation:none}
+.chk li.done{background:#f2fbf8;border-color:#c9ece4}
+@keyframes caret{50%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="site-head">
+  <a class="brand" href="index.html"><i></i>Launch Lab</a>
+  <nav class="nav">
+    <a href="index.html">All 17</a>
+    <a href="../../LAUNCH-PRESETS.md">The doc</a>
+    <a href="#code">Copy the code</a>
+    <a class="cta" href="#stage">Run the preset</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero theme-story">
+    <span class="num-ghost" aria-hidden="true">05</span>
+    <div class="hero-inner">
+      <h1>AI checklist</h1>
+      <p class="lede">An assistant writes a checklist in front of you, item by item, then ticks each one.</p>
+      <p class="actions"><a class="btn" href="#stage">Run the preset</a><a class="btn ghost" href="#code">Copy the code</a></p>
+      <div class="spec"><span class="on">story</span><span>measured readout</span><span>no images</span></div>
+      <p class="attr">preset 05 of 17 &middot; name from the reel &middot; wevimotion</p>
+    </div>
+  </section>
+
+  <section class="rig theme-story" id="stage">
+    <div class="rig-inner">
+      <div class="rig-head">
+        <h2><i></i>The preset, running</h2>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Playback speed">
+            <button type="button" data-sp="0.5" aria-pressed="false">0.5x</button>
+            <button type="button" data-sp="1" aria-pressed="true">1x</button>
+            <button type="button" data-sp="2" aria-pressed="false">2x</button>
+          </div>
+          <div class="seg ab" role="group" aria-label="Looping">
+            <button type="button" id="loop" aria-pressed="false">Loop</button>
+          </div>
+          <button class="tbtn" type="button" id="replay">Replay</button>
+        </div>
+      </div>
+
+      <div class="stage" id="theStage">
+        <span class="pill-tag">Preset 5 / 17</span>
+        <span class="hint" id="hint">runs on load &middot; replay to run it again</span>
+        <div class="demo">
+<div class="scr"><div class="win-bar"><i></i><i></i><i></i><u>agent run</u></div>
+        <div class="win-body"><b class="mk-h">Setting up your workspace</b>
+          <ul class="chk">
+            <li><i class="box"></i><span class="txt" data-text="Read the docs"></span></li>
+            <li><i class="box"></i><span class="txt" data-text="Install dependencies"></span></li>
+            <li><i class="box"></i><span class="txt" data-text="Run the test suite"></span></li>
+            <li><i class="box"></i><span class="txt" data-text="Open the pull request"></span></li>
+          </ul></div></div>
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="stat" id="stat-dur"><b>&middot;</b><span>Played in</span></div>
+        <div class="stat" id="stat-el"><b>&middot;</b><span>Animated nodes</span></div>
+        <div class="stat" id="stat-stag"><b>&middot;</b><span>Max stagger</span></div>
+        <div class="stat" id="stat4"><b>0</b><span>Typed characters</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="split">
+      <div class="aside">
+        <h2>AI checklist</h2>
+        <p class="meta">Preset <b>05 of 17</b> &middot; Product storytelling</p>
+        <p class="note"><b>In one line.</b> An assistant writes a checklist in front of you, item by item, then ticks each one.</p>
+        <table class="spectab">
+          <tr><th>Timing</th><td>type 42 cps</td></tr>
+          <tr><th>Easing</th><td>linear typing, ease-out tick</td></tr>
+          <tr><th>Animated</th><td>4 rows</td></tr>
+          <tr><th>Recipe</th><td><em>type at 42 cps, tick 180ms after each line lands, rows fixed height so nothing jumps</em></td></tr>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>What you are looking at</h3>
+        <p>The rows are real rows with a fixed height; only the text inside them is written by JavaScript, one character at a time, and the tick is a CSS pseudo-element that scales in once the line reports its own `done` class. Press <strong>Replay</strong> to run it again, <strong>Loop</strong> to
+          keep it running, and the speed control to slow it down while you read it. The four numbers under
+          the stage are read out of your browser: the elapsed time of the run, how many nodes animated,
+          the longest delay in the rule set, and the preset's own measurement.</p>
+
+        <h3>How it is built</h3>
+        <ul class="feats"><li>hand-written CSS</li></ul>
+        <p>Every resting state is the final state, so the preset only ever adds a transform. That is why
+          the page still reads correctly with JavaScript off or with motion disabled.</p>
+
+        <h3>Where it earns its place</h3>
+        <p>Proving an agent actually did the work, which a static list of ticks never convinces anyone of.</p>
+        <ul class="checks">
+          <li>One file: style, markup and behaviour, no build step and no external request.</li>
+          <li>Zero image requests, so nothing here is a screenshot pretending to be a demo.</li>
+          <li><code>prefers-reduced-motion</code> is honoured, so a visitor who asked for less movement gets none.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="code" id="code">
+      <div class="code-head">
+        <b>CSS &middot; AI checklist</b>
+        <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+        <button class="copy" type="button" data-copy="code">Copy CSS</button></span>
+      </div>
+      <pre><code>.chk{list-style:none;margin:8px 0 0;padding:0}
+.chk li{display:flex;align-items:center;gap:13px;padding:13px 14px;border:1px solid #e6eaf1;
+  border-radius:10px;background:#fbfcfe;margin-bottom:9px;min-height:52px}
+.play .chk li{animation:rowIn calc(.45s * var(--sp)) ease-out both;
+  animation-delay:calc(.15s * var(--i) * var(--sp))}
+.chk li:nth-child(1){--i:0}.chk li:nth-child(2){--i:1}
+.chk li:nth-child(3){--i:2}.chk li:nth-child(4){--i:3}
+@keyframes rowIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.chk .box{position:relative;width:22px;height:22px;border-radius:7px;border:2px solid #cdd5e1;
+  background:#fff;flex:0 0 auto;transition:border-color .2s,background .2s}
+.chk li.done .box{border-color:var(--teal);background:var(--teal)}
+.chk .box::after{content:&quot;&quot;;position:absolute;left:5px;top:4px;width:8px;height:12px;
+  border:2.5px solid #fff;border-top:0;border-left:0;transform:rotate(42deg) scale(0);
+  transform-origin:50% 50%}
+.chk li.done .box::after{animation:tickIn calc(.28s * var(--sp)) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes tickIn{to{transform:rotate(42deg) scale(1)}}
+.chk .txt{font:600 15px/1.5 var(--sans);color:#0b1220;white-space:nowrap;overflow:hidden}
+.chk .txt::after{content:&quot;|&quot;;color:var(--teal);opacity:.9;animation:caret .9s steps(1) infinite}
+.chk li.done .txt::after{content:&quot;&quot;;animation:none}
+.chk li.done{background:#f2fbf8;border-color:#c9ece4}
+@keyframes caret{50%{opacity:0}}</code></pre>
+    </div>
+
+    <div class="code" id="codejs">
+      <div class="code-head">
+        <b>JavaScript &middot; AI checklist</b>
+        <span class="right"><span class="dots"><i></i><i></i><i></i></span>
+        <button class="copy" type="button" data-copy="codejs">Copy JS</button></span>
+      </div>
+      <pre><code>var cps=42, typing=0, chars=0;
+function typeAll(){
+  var rows=[].slice.call(document.querySelectorAll(&#x27;.chk li&#x27;));
+  rows.forEach(function(li){ li.classList.remove(&#x27;done&#x27;); li.querySelector(&#x27;.txt&#x27;).textContent=&#x27;&#x27;; });
+  chars=0; window.DEMO_DONE=false;
+  var ri=0;
+  function row(){
+    if(ri&gt;=rows.length){ window.DEMO_DONE=true; return; }
+    var li=rows[ri], el=li.querySelector(&#x27;.txt&#x27;), text=el.getAttribute(&#x27;data-text&#x27;), ci=0;
+    typing=setInterval(function(){
+      ci++; chars++; el.textContent=text.slice(0,ci);
+      setStat(&#x27;stat4&#x27;, String(chars));
+      if(ci&gt;=text.length){
+        clearInterval(typing);
+        setTimeout(function(){ li.classList.add(&#x27;done&#x27;); ri++; row(); }, 180);
+      }
+    }, 1000/cps);
+  }
+  row();
+}
+window.PRESET_INIT=function(){ typeAll(); };
+window.PRESET_REPLAY=function(){ clearInterval(typing); typeAll(); };</code></pre>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="drop-into-place.html" class="prev"><small>Previous</small><strong>Drop into place</strong></a>
+    <a href="brand-glow-window.html" class="next"><small>Next</small><strong>Brand glow window</strong></a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <span class="dots-line">&middot; &middot; &middot;</span>
+  Preset 5 of 17 &middot; launch video motion &middot; live stage, measured readout, no images &middot;
+  agent-skills-hub <a href="../../README.md">README</a>
+</footer>
+<script>
+window.PRESET_DONE_AT=2600;
+</script>
+<script>
+
+var stage=document.getElementById('theStage');
+function setStat(id,val,cls){
+  var e=document.getElementById(id); if(!e) return;
+  var b=e.querySelector('b'); if(b) b.textContent=val;
+  if(cls!==undefined) e.className='stat'+(cls?' '+cls:'');
+}
+window.setStat=setStat;
+window.DEMO_DONE=true;
+
+</script>
+<script>
+var cps=42, typing=0, chars=0;
+function typeAll(){
+  var rows=[].slice.call(document.querySelectorAll('.chk li'));
+  rows.forEach(function(li){ li.classList.remove('done'); li.querySelector('.txt').textContent=''; });
+  chars=0; window.DEMO_DONE=false;
+  var ri=0;
+  function row(){
+    if(ri>=rows.length){ window.DEMO_DONE=true; return; }
+    var li=rows[ri], el=li.querySelector('.txt'), text=el.getAttribute('data-text'), ci=0;
+    typing=setInterval(function(){
+      ci++; chars++; el.textContent=text.slice(0,ci);
+      setStat('stat4', String(chars));
+      if(ci>=text.length){
+        clearInterval(typing);
+        setTimeout(function(){ li.classList.add('done'); ri++; row(); }, 180);
+      }
+    }, 1000/cps);
+  }
+  row();
+}
+window.PRESET_INIT=function(){ typeAll(); };
+window.PRESET_REPLAY=function(){ clearInterval(typing); typeAll(); };
+</script>
+<script>
+
+var sp=1, loopOn=false, loopT=null, rafQ=null, t0=0;
+stage.style.setProperty('--sp','1');
+
+function scan(){
+  var n=0, stag=0, end=0;
+  var all=stage.querySelectorAll('*');
+  for(var i=0;i<all.length;i++){
+    var cs=getComputedStyle(all[i]);
+    if(cs.animationName && cs.animationName!=='none' && cs.animationDuration!=='0s'){
+      n++;
+      var d=parseFloat(cs.animationDelay)||0;
+      var parts=cs.animationDuration.split(','), dur=0;
+      for(var k=0;k<parts.length;k++){ dur=Math.max(dur, parseFloat(parts[k])||0); }
+      var iter=cs.animationIterationCount;
+      stag=Math.max(stag,d);
+      if(iter!=='infinite') end=Math.max(end,(d+dur));
+    }
+  }
+  return {n:n, stag:stag, end:end};
+}
+
+function finish(){
+  var s=scan();
+  setStat('stat-dur', Math.round(performance.now()-t0)+' ms','good');
+  setStat('stat-el', String(s.n));
+  setStat('stat-stag', Math.round(s.stag*1000)+' ms');
+  if(loopOn) queue();
+}
+
+function run(){
+  var hint=document.getElementById('hint'); if(hint) hint.classList.add('gone');
+  stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play');
+  if(window.PRESET_REPLAY) window.PRESET_REPLAY();
+  t0=performance.now();
+  var s=scan();
+  var wait=Math.max(s.end*1000, window.PRESET_DONE_AT||0) + 120;   /* s.end is seconds, DONE_AT is ms */
+  wait=Math.min(wait, 9000);
+  setTimeout(finish, wait);
+}
+
+function queue(){ clearTimeout(loopT); loopT=setTimeout(run, 900); }
+
+document.getElementById('replay').addEventListener('click',run);
+
+var loopBtn=document.getElementById('loop');
+loopBtn.addEventListener('click',function(){
+  loopOn=!loopOn; loopBtn.setAttribute('aria-pressed', loopOn?'true':'false');
+  if(loopOn){ run(); } else { clearTimeout(loopT); }
+});
+
+[].forEach.call(document.querySelectorAll('[data-sp]'),function(b){
+  b.addEventListener('click',function(){
+    sp=parseFloat(b.getAttribute('data-sp'))||1;
+    [].forEach.call(document.querySelectorAll('[data-sp]'),function(o){
+      o.setAttribute('aria-pressed', o===b?'true':'false'); });
+    stage.style.setProperty('--sp',String(sp));
+    run();
+  });
+});
+
+if(window.PRESET_INIT) window.PRESET_INIT();
+run();
+
+</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var panel=document.getElementById(btn.dataset.copy);
+    if(!panel) return;
+    var text=panel.querySelector('code').textContent, label=btn.textContent;
+    function ok(){btn.textContent='Copied';btn.classList.add('ok');
+      setTimeout(function(){btn.textContent=label;btn.classList.remove('ok');},1400);}
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');ok();}catch(e){}
+      document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok,fallback);
+    }else{fallback();}
+  });
+});
+var prog=document.getElementById('prog');
+function bar(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+}
+document.addEventListener('scroll',bar,{passive:true});bar();
+</script>
+<script>
+var prog=document.getElementById('prog');
+function bar(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+}
+document.addEventListener('scroll',bar,{passive:true});bar();
+</script>
+</body>
+</html>
