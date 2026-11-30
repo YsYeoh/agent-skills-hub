@@ -3,7 +3,9 @@
 Skills in this category. Sources curated; each links to the skill's SKILL.md.
 
 > Companion reference: [`DESIGN-KEYWORDS.md`](../../DESIGN-KEYWORDS.md) — 22 background design
-> keywords with prompt fragments to pair with the skills below.
+> keywords with prompt fragments to pair with the skills below, and
+> [`DESIGN-EFFECTS.md`](../../DESIGN-EFFECTS.md) — 10 website effects (motion, not surface), each
+> with a prompt fragment and a rendered sample.
 
 | Skill | Source | Notes |
 |-------|--------|-------|

@@ -15,6 +15,11 @@ mixing skills without them fighting each other.
 design keywords, each with a ready-to-paste prompt fragment, a full sample prompt and a rendered
 example of the style, plus grouping and pairing rules.
 
+**Need motion, not just a surface?** See [`DESIGN-EFFECTS.md`](DESIGN-EFFECTS.md) for 10 website
+effects that don't feel like AI slop (liquid cursor reveal, genie scroll, hyperspace tunnel,
+agentic build…), each with the idea behind it, a ready-to-paste prompt fragment and a rendered
+sample, plus the three rules that separate them from decorative motion.
+
 **Building a whole site?** Start from [`authored/website-starter`](authored/website-starter/SKILL.md):
 a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist
 covering SEO, AEO, legal pages, accessibility, performance and security.
