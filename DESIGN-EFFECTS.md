@@ -42,7 +42,7 @@ One render per effect, made with the sample prompt under its name below.
 | 2  | 3D page flythrough     | Shopify Editions Fall '24     | a whole web page tilted back into 3D over a blueprint grid, floating cards receding into depth |
 | 3  | Object click momentum  | Lusion                        | colourful 3D jack shapes tumbling with motion trails, knocked apart by a cursor |
 | 4  | Particle disintegration| Igloo                         | a 3D form built from hundreds of thousands of silver particles dispersing where the cursor passes |
-| 5  | Genie scroll           | Fournou Studio                | cards pinching inward at the middle like the Mac genie effect, snapping back flat |
+| 5  | Genie scroll           | Expedia; Synchronized Studio  | cards pinching inward at the middle like the Mac genie effect, snapping back flat |
 | 6  | 3D product flip        | Mana                          | a beverage can spinning with its label swapping mid-turn, slight motion blur |
 | 7  | Hyperspace tunnel      | (not named)                   | a tunnel of image tiles rushing at the viewer, radial warp streaks to a black vanishing point |
 | 8  | Clip-path reveal       | Metalab                       | a dark page emerging from a thin slit mask that opens into a star |
@@ -110,7 +110,9 @@ that proves the rendering claim instead of asserting it.
 > "The cards pinch like the Mac Genie effect as you scroll, and they snap back when you stop."
 
 Scroll and the stack of cards pinches at its waist, the way a window minimises into the Dock;
-stop scrolling and they snap flat again. A scroll effect with a *spring*, so it feels elastic
+stop scrolling and they snap flat again. The reel cuts between two sites for this one: an
+Expedia "Canary Islands × Expedia" page first, then Synchronized Studio (the card stack under
+its "Hero Collective" work). A scroll effect with a *spring*, so it feels elastic
 rather than scrubbed.
 
 ![Genie scroll](assets/effects/05-genie-scroll.webp)
