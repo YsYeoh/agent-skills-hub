@@ -8,6 +8,11 @@ keywords to a base prompt. Recorded by hand from Charles Liu's video
 These are not links to skill repos — they're a vocabulary list for prompt-writing, kept here so it
 sits next to the design skills it's used with (see [`STACKS.md`](STACKS.md) for the design stack).
 
+Backgrounds cover what a section looks like when nothing is happening;
+[`DESIGN-EFFECTS.md`](DESIGN-EFFECTS.md) covers what a hero does when the visitor moves, and
+[`UX-PRINCIPLES.md`](UX-PRINCIPLES.md) holds the 19 principles that decide whether either of them
+earns its place.
+
 ## The 22 at a glance
 
 One working page per keyword — open them from [`examples/index.html`](examples/index.html).

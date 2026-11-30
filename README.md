@@ -21,6 +21,11 @@ effects that don't feel like AI slop (liquid cursor reveal, genie scroll, hypers
 agentic build…), each with the idea behind it, a ready-to-paste prompt fragment and a working HTML page
 in [`examples/`](examples/index.html), plus the three rules that separate them from decorative motion.
 
+**Not sure the motion is earning its place?** See [`UX-PRINCIPLES.md`](UX-PRINCIPLES.md) for 19
+principles of UX & animation (exaggeration, Doherty threshold, Fitts's law, frequency of use,
+peak-end rule…), each with its verbatim caption, its before→after labels and a live before/after rig
+in [`examples/ux/`](examples/ux/index.html) whose readout measures the difference in your browser.
+
 **Building a whole site?** Start from [`authored/website-starter`](authored/website-starter/SKILL.md):
 a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist
 covering SEO, AEO, legal pages, accessibility, performance and security.

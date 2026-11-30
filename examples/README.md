@@ -3,6 +3,9 @@
 32 self-contained HTML files: one per background style in `DESIGN-KEYWORDS.md` and one per
 effect in `DESIGN-EFFECTS.md`.
 
+There is a second set in [`ux/`](ux/README.md): 19 before/after rigs, one per principle in
+`UX-PRINCIPLES.md`, each measuring its own difference in the browser.
+
 ## Open one
 
 No server needed. Double-click a file, or:

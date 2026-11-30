@@ -1789,14 +1789,15 @@ footer a{{color:var(--teal)}}
   <div class="links">
     <a href="DESIGN-KEYWORDS.md">22 background prompts</a>
     <a class="b" href="DESIGN-EFFECTS.md">10 effect prompts</a>
+    <a href="ux/index.html">19 UX &amp; animation rigs</a>
     <a href="README.md">How to reuse them</a>
   </div>
 </header>
 <main>
 {chr(10).join(body)}
 </main>
-<footer>agent-skills-hub · generated from the two design docs by <code>.gen_examples.py</code> ·
-no images, no build step, no network</footer>
+<footer>agent-skills-hub · this set generated from the two design docs by <code>.gen_examples.py</code>,
+the 19 rigs by <code>.gen_ux.py</code> · no images, no build step, no network</footer>
 </body>
 </html>
 """
@@ -1806,6 +1807,9 @@ README = """# Website examples
 
 32 self-contained HTML files: one per background style in `DESIGN-KEYWORDS.md` and one per
 effect in `DESIGN-EFFECTS.md`.
+
+There is a second set in [`ux/`](ux/README.md): 19 before/after rigs, one per principle in
+`UX-PRINCIPLES.md`, each measuring its own difference in the browser.
 
 ## Open one
 

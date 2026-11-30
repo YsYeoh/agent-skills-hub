@@ -5,6 +5,11 @@ A working vocabulary for **motion** effects on a website: the companion to
 Instagram reel ["10 website effects that don't feel like AI slop"](https://www.instagram.com/reel/DgS-GIaSB0z/)
 by @charles.unemployed, downloaded, transcribed and screenshot-verified 2026-11-30.
 
+Whether any of that motion earns its place is the question
+[`UX-PRINCIPLES.md`](UX-PRINCIPLES.md) answers: 19 principles of UX & animation (exaggeration,
+Doherty threshold, Fitts's law, frequency of use, peak-end rule), each with a live before/after rig
+in [`examples/ux/`](examples/ux/index.html).
+
 Like the background keywords, these are not links to skill repos — they're vocabulary for
 design and prompt-writing, kept here so it sits next to the design skills it's used with
 (see [`STACKS.md`](STACKS.md) for the design stack).
