@@ -76,7 +76,7 @@ checklist.md and report every MUST item as PASS or FAIL with its proof.
 - Done means every MUST item in checklist.md passes, with its proof written next to it.
 ```
 
-The 22 background keywords, a full prompt for each and a rendered example of each style are in this
+The 22 background keywords, a full prompt for each and a live HTML example of each style are in this
 hub's `DESIGN-KEYWORDS.md`. The 10 motion effects (liquid cursor reveal, genie scroll, hyperspace
 tunnel, agentic build…), each with its own prompt fragment and rendered sample, are in this hub's
 `DESIGN-EFFECTS.md`. Pick one effect per page, never two. Outside

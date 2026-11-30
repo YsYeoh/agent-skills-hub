@@ -30,9 +30,7 @@ them not feel like slop.
 
 ## The 10 at a glance
 
-One render per effect, made with the sample prompt under its name below.
-
-![All 10 website effects at a glance](assets/effects/00-all-10-effects-overview.webp)
+One live HTML page per effect — open them from [`examples/index.html`](examples/index.html).
 
 ## Run it in a browser
 
@@ -72,8 +70,6 @@ A portrait sits under a rippling liquid layer. Dragging the cursor disturbs the 
 the pixels warp and part — and underneath, a second image comes through. The reveal is a
 *by-product* of the interaction, not a transition played at you.
 
-![Liquid cursor reveal](assets/effects/01-liquid-cursor-reveal.webp)
-
 - **Prompt fragment:** `portrait under a rippling liquid surface, cursor wake parting the pixels to reveal a second image`
 - **Build with:** WebGL fluid solver (or a fragment shader displacing the top texture by a cursor trail)
 
@@ -85,8 +81,6 @@ The page you are already reading is placed on a plane and tipped backwards into 
 scroll. Because it stays the real DOM, the content is still content — it is the *perspective*
 that moves. Shown as a blueprint-blue technical schematic.
 
-![3D page flythrough](assets/effects/02-3d-page-flythrough.webp)
-
 - **Prompt fragment:** `a whole web page tilted back into 3D over a blueprint grid, floating cards receding into depth`
 - **Build with:** CSS 3D transforms + `perspective`, or the HTML-in-Canvas API mentioned above
 
@@ -96,8 +90,6 @@ that moves. Shown as a blueprint-blue technical schematic.
 
 A playground, not a page: each object carries its own mass and velocity, the cursor shoves
 them, they collide, and each click recolours them. The whole scene answers input.
-
-![Object click momentum](assets/effects/03-object-click-momentum.webp)
 
 - **Prompt fragment:** `colourful 3D jack shapes tumbling with motion trails, knocked apart by a cursor`
 - **Build with:** a lightweight physics engine (rapier / matter.js) over Three.js or Canvas
@@ -109,8 +101,6 @@ them, they collide, and each click recolours them. The whole scene answers input
 The number is the point. A solid-looking object turns out to be a swarm, and it holds its
 shape until you put the cursor through it — then it scatters and re-forms. This is the effect
 that proves the rendering claim instead of asserting it.
-
-![Particle disintegration](assets/effects/04-particle-disintegration.webp)
 
 - **Prompt fragment:** `a 3D form built from hundreds of thousands of silver particles dispersing where the cursor passes`
 - **Build with:** a single `THREE.Points` buffer with a repulsion field around the cursor
@@ -125,8 +115,6 @@ Expedia "Canary Islands × Expedia" page first, then Synchronized Studio (the ca
 its "Hero Collective" work). A scroll effect with a *spring*, so it feels elastic
 rather than scrubbed.
 
-![Genie scroll](assets/effects/05-genie-scroll.webp)
-
 - **Prompt fragment:** `cards pinching inward at the middle like the Mac genie effect, snapping back flat`
 - **Build with:** scroll-linked CSS transforms with a spring/tween back to rest
 
@@ -137,8 +125,6 @@ rather than scrubbed.
 The product is a real 3D object. Scrolling spins it, and the label texture swaps *mid-rotation*
 so the turn does double duty as a variant switch. Cheapest way to show a product range without
 a grid of thumbnails.
-
-![3D product flip](assets/effects/06-3d-product-flip.webp)
 
 - **Prompt fragment:** `a beverage can spinning with its label swapping mid-turn, slight motion blur`
 - **Build with:** Three.js GLTF model + scroll-driven rotation, swapping materials at a midpoint
@@ -151,8 +137,6 @@ Your own case studies, arranged as the wall of a cylinder, become the flythrough
 forward motion, distance is depth, and the stretching at the edges is the classic warp cue.
 The most "portfolio as a place" of the ten.
 
-![Hyperspace tunnel](assets/effects/07-hyperspace-tunnel.webp)
-
 - **Prompt fragment:** `a tunnel of image tiles rushing at the viewer, radial warp streaks to a black vanishing point`
 - **Build with:** instanced planes on a cylinder + scroll-driven camera Z
 
@@ -163,8 +147,6 @@ The most "portfolio as a place" of the ten.
 Pure CSS, no WebGL: the page starts hidden behind a mask that opens from a hairline slit to
 full-bleed. Because it's a clip, what is revealed is the real page underneath, so nothing
 loads late. Metalab runs it over a glossy dark render.
-
-![Clip-path reveal](assets/effects/08-clip-path-reveal.webp)
 
 - **Prompt fragment:** `a dark page emerging from a thin slit mask that opens into a star`
 - **Build with:** `clip-path: polygon(...)` animated between two keyframes
@@ -177,8 +159,6 @@ A horizontal carousel, except the rail is a cylinder: the cards at the edges cur
 shrink, so you can see round the bend. It reads as depth while staying an ordinary
 left-right scroller.
 
-![Cylinder carousel](assets/effects/09-cylinder-carousel.webp)
-
 - **Prompt fragment:** `project cards bent around a large tilted 3D cylinder, wrapping away in depth`
 - **Build with:** position each card on an arc (`rotateY` + `translateZ`) inside a `preserve-3d` stage
 
@@ -189,8 +169,6 @@ left-right scroller.
 The site assembles itself as you scroll: a dozen labelled cursors draw wireframes, layout
 boxes and cards into place in real time. The newest of the ten, and the one that uses the
 AI-agent idea as *subject matter* rather than as a claim about how the site was made.
-
-![Agentic build](assets/effects/10-agentic-build.webp)
 
 - **Prompt fragment:** `many cursors drawing wireframe boxes and UI cards onto a dark screen at once`
 - **Build with:** a timeline of path-drawn SVG boxes revealed by scroll position
