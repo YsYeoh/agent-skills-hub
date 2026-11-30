@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website background styles and effects — 32 HTML examples</title>
+<meta name="description" content="32 self-contained HTML examples: 22 website background styles and 10 website effects, each one file of CSS you can copy.">
+<style>
+:root{--ink:#0b1220;--slate:#5b6478;--line:#e4e7ee;--teal:#17b8a6;--amber:#f5a524}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfaf8;color:var(--ink);
+  font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:#0b1f33;color:#eaf3ff;padding:56px clamp(20px,5vw,56px) 46px}
+header h1{font-size:clamp(28px,4.6vw,46px);margin:0 0 12px;letter-spacing:-.02em}
+header p{margin:0;max-width:62ch;opacity:.82}
+main{max-width:1180px;margin:0 auto;padding:44px clamp(20px,5vw,56px) 80px}
+h2{font-size:22px;margin:46px 0 6px;letter-spacing:-.01em}
+h2:first-child{margin-top:0}
+.src{font-size:13px;font-weight:600;color:var(--teal);text-decoration:none;margin-left:8px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  margin-top:22px}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,18,32,.12)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;background:#0b1220}
+.card span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--slate);padding:12px 16px 0}
+.card strong{display:block;font-size:17px;padding:4px 16px 0}
+.card em{display:block;font-style:normal;font-size:14.5px;color:var(--slate);
+  padding:6px 16px 16px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:26px 20px 56px;text-align:center;
+  color:var(--slate);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>32 HTML examples: 22 background styles, 10 effects</h1>
+  <p>Every file is one page you can open straight from disk, with no build step, no framework and
+  no network request. Copy the rule set you want. Prompts and notes live in
+  <a href="DESIGN-KEYWORDS.md" style="color:#7de3d5">DESIGN-KEYWORDS.md</a> and
+  <a href="DESIGN-EFFECTS.md" style="color:#f8cd86">DESIGN-EFFECTS.md</a>.</p>
+</header>
+<main>
+  <section>
+    <h2>22 background styles <a class="src" href="DESIGN-KEYWORDS.md">DESIGN-KEYWORDS.md</a></h2>
+  <div class="grid">
+      <a class="card" href="felt-texture.html">
+        <img src="../assets/backgrounds/01-felt-texture.webp" alt="Felt texture example render" loading="lazy" width="768" height="480">
+        <span class="meta">01 · pure CSS</span>
+        <strong>Felt texture</strong>
+        <em>Fibrous matte surface, no sheen. Warm and handmade.</em>
+      </a>
+      <a class="card" href="fluted-glass.html">
+        <img src="../assets/backgrounds/02-fluted-glass.webp" alt="Fluted glass example render" loading="lazy" width="768" height="480">
+        <span class="meta">02 · pure CSS</span>
+        <strong>Fluted glass</strong>
+        <em>Ribbed translucent panels. Premium, quiet, good behind type.</em>
+      </a>
+      <a class="card" href="thermal-gradients.html">
+        <img src="../assets/backgrounds/03-thermal-gradients.webp" alt="Thermal gradients example render" loading="lazy" width="768" height="480">
+        <span class="meta">03 · pure CSS</span>
+        <strong>Thermal gradients</strong>
+        <em>Heat-map sweeps: cold blue to hot amber. Energy without a photo.</em>
+      </a>
+      <a class="card" href="water-ripples.html">
+        <img src="../assets/backgrounds/04-water-ripples.webp" alt="Water ripples example render" loading="lazy" width="768" height="480">
+        <span class="meta">04 · pure CSS</span>
+        <strong>Water ripples</strong>
+        <em>Concentric distortion rings. Calm, optical, slightly alive.</em>
+      </a>
+      <a class="card" href="speckled-graphite.html">
+        <img src="../assets/backgrounds/05-speckled-graphite.webp" alt="Speckled graphite example render" loading="lazy" width="768" height="480">
+        <span class="meta">05 · pure CSS</span>
+        <strong>Speckled graphite</strong>
+        <em>Dark mineral surface with grit. Editorial and expensive-looking.</em>
+      </a>
+      <a class="card" href="single-hue-landscapes.html">
+        <img src="../assets/backgrounds/06-single-hue-landscapes.webp" alt="Single-hue landscapes example render" loading="lazy" width="768" height="480">
+        <span class="meta">06 · pure CSS</span>
+        <strong>Single-hue landscapes</strong>
+        <em>Layered horizons in one hue. Depth with almost no colour noise.</em>
+      </a>
+      <a class="card" href="blueprint-grids.html">
+        <img src="../assets/backgrounds/07-blueprint-grids.webp" alt="Blueprint grids example render" loading="lazy" width="768" height="480">
+        <span class="meta">07 · pure CSS</span>
+        <strong>Blueprint grids</strong>
+        <em>Technical grid on engineering blue. Signals precision.</em>
+      </a>
+      <a class="card" href="halftone.html">
+        <img src="../assets/backgrounds/08-halftone.webp" alt="Halftone example render" loading="lazy" width="768" height="480">
+        <span class="meta">08 · pure CSS</span>
+        <strong>Halftone</strong>
+        <em>Print-style dot screens. Retro print energy at any size.</em>
+      </a>
+      <a class="card" href="grainy-gradients.html">
+        <img src="../assets/backgrounds/09-grainy-gradients.webp" alt="Grainy gradients example render" loading="lazy" width="768" height="480">
+        <span class="meta">09 · pure CSS</span>
+        <strong>Grainy gradients</strong>
+        <em>Soft colour wash with film grain. The default good-taste background.</em>
+      </a>
+      <a class="card" href="grass-texture.html">
+        <img src="../assets/backgrounds/10-grass-texture.webp" alt="Grass texture example render" loading="lazy" width="768" height="480">
+        <span class="meta">10 · pure CSS</span>
+        <strong>Grass texture</strong>
+        <em>Fine vertical blades. Organic and outdoors without a photo.</em>
+      </a>
+      <a class="card" href="dithered-images.html">
+        <img src="../assets/backgrounds/11-dithered-images.webp" alt="Dithered images example render" loading="lazy" width="768" height="480">
+        <span class="meta">11 · pure CSS</span>
+        <strong>Dithered images</strong>
+        <em>Two-tone Bayer-style noise. Lo-fi, deliberate, unmistakably styled.</em>
+      </a>
+      <a class="card" href="paper-texture.html">
+        <img src="../assets/backgrounds/12-paper-texture.webp" alt="Paper texture example render" loading="lazy" width="768" height="480">
+        <span class="meta">12 · pure CSS</span>
+        <strong>Paper texture</strong>
+        <em>Warm stock with fibre and a soft vignette. Reading surfaces.</em>
+      </a>
+      <a class="card" href="contour-lines.html">
+        <img src="../assets/backgrounds/13-contour-lines.webp" alt="Contour lines example render" loading="lazy" width="768" height="480">
+        <span class="meta">13 · pure CSS</span>
+        <strong>Contour lines</strong>
+        <em>Topographic rings. Geographic, analytical, quietly premium.</em>
+      </a>
+      <a class="card" href="cloud-sky.html">
+        <img src="../assets/backgrounds/14-cloud-sky.webp" alt="Cloud sky example render" loading="lazy" width="768" height="480">
+        <span class="meta">14 · pure CSS</span>
+        <strong>Cloud sky</strong>
+        <em>Soft cumulus over blue. Optimistic, open, spacious.</em>
+      </a>
+      <a class="card" href="pixel-mosaics.html">
+        <img src="../assets/backgrounds/15-pixel-mosaics.webp" alt="Pixel mosaics example render" loading="lazy" width="768" height="480">
+        <span class="meta">15 · pure CSS</span>
+        <strong>Pixel mosaics</strong>
+        <em>Chunky colour blocks. Digital by construction, not by trope.</em>
+      </a>
+      <a class="card" href="lens-distortion.html">
+        <img src="../assets/backgrounds/16-lens-distortion.webp" alt="Lens distortion example render" loading="lazy" width="768" height="480">
+        <span class="meta">16 · pure CSS</span>
+        <strong>Lens distortion</strong>
+        <em>Barrel curvature with a vignette. Optics, not flatness.</em>
+      </a>
+      <a class="card" href="stippled-gradients.html">
+        <img src="../assets/backgrounds/17-stippled-gradients.webp" alt="Stippled gradients example render" loading="lazy" width="768" height="480">
+        <span class="meta">17 · pure CSS</span>
+        <strong>Stippled gradients</strong>
+        <em>Sprayed dots, density for tone. Illustration-grade shading.</em>
+      </a>
+      <a class="card" href="square-dot-grids.html">
+        <img src="../assets/backgrounds/18-square-dot-grids.webp" alt="Square-dot grids example render" loading="lazy" width="768" height="480">
+        <span class="meta">18 · pure CSS</span>
+        <strong>Square-dot grids</strong>
+        <em>Square dot matrix. The engineer&#x27;s grid, softer than lines.</em>
+      </a>
+      <a class="card" href="blurred-photos.html">
+        <img src="../assets/backgrounds/19-blurred-photos.webp" alt="Blurred photos example render" loading="lazy" width="768" height="480">
+        <span class="meta">19 · pure CSS</span>
+        <strong>Blurred photos</strong>
+        <em>Defocused colour. Photography&#x27;s mood without its subject matter.</em>
+      </a>
+      <a class="card" href="iridescent-shapes.html">
+        <img src="../assets/backgrounds/20-iridescent-shapes.webp" alt="Iridescent shapes example render" loading="lazy" width="768" height="480">
+        <span class="meta">20 · pure CSS</span>
+        <strong>Iridescent shapes</strong>
+        <em>Oil-slick colour over soft geometry. Synthetic and striking.</em>
+      </a>
+      <a class="card" href="impressionist-paintings.html">
+        <img src="../assets/backgrounds/21-impressionist-paintings.webp" alt="Impressionist paintings example render" loading="lazy" width="768" height="480">
+        <span class="meta">21 · pure CSS</span>
+        <strong>Impressionist paintings</strong>
+        <em>Broken brushstrokes. Painterly warmth, still abstract enough for type.</em>
+      </a>
+      <a class="card" href="ascii-and-pixels.html">
+        <img src="../assets/backgrounds/22-ascii-and-pixels.webp" alt="ASCII and pixels example render" loading="lazy" width="768" height="480">
+        <span class="meta">22 · pure CSS</span>
+        <strong>ASCII and pixels</strong>
+        <em>Monospace character art. Terminal-native, code-forward.</em>
+      </a>
+  </div>
+  </section>
+  <section>
+    <h2>10 website effects <a class="src" href="DESIGN-EFFECTS.md">DESIGN-EFFECTS.md</a></h2>
+  <div class="grid">
+      <a class="card" href="liquid-cursor-reveal.html">
+        <img src="../assets/effects/01-liquid-cursor-reveal.webp" alt="Liquid cursor reveal example render" loading="lazy" width="768" height="480">
+        <span class="meta">01 · CSS + JS</span>
+        <strong>Liquid cursor reveal</strong>
+        <em>The cursor stirs a fluid layer that reveals a second image beneath.</em>
+      </a>
+      <a class="card" href="3d-page-flythrough.html">
+        <img src="../assets/effects/02-3d-page-flythrough.webp" alt="3D page flythrough example render" loading="lazy" width="768" height="480">
+        <span class="meta">02 · CSS + JS</span>
+        <strong>3D page flythrough</strong>
+        <em>The whole page tilts back into a 3D world as you scroll.</em>
+      </a>
+      <a class="card" href="object-click-momentum.html">
+        <img src="../assets/effects/03-object-click-momentum.webp" alt="Object click momentum example render" loading="lazy" width="768" height="480">
+        <span class="meta">03 · CSS + JS</span>
+        <strong>Object click momentum</strong>
+        <em>Every object has physics; click to knock them around and recolour.</em>
+      </a>
+      <a class="card" href="particle-disintegration.html">
+        <img src="../assets/effects/04-particle-disintegration.webp" alt="Particle disintegration example render" loading="lazy" width="768" height="480">
+        <span class="meta">04 · CSS + JS</span>
+        <strong>Particle disintegration</strong>
+        <em>A form built from particles that scatters as the cursor passes through.</em>
+      </a>
+      <a class="card" href="genie-scroll.html">
+        <img src="../assets/effects/05-genie-scroll.webp" alt="Genie scroll example render" loading="lazy" width="768" height="480">
+        <span class="meta">05 · CSS + JS</span>
+        <strong>Genie scroll</strong>
+        <em>Cards pinch inward as you scroll, then spring back when you stop.</em>
+      </a>
+      <a class="card" href="3d-product-flip.html">
+        <img src="../assets/effects/06-3d-product-flip.webp" alt="3D product flip example render" loading="lazy" width="768" height="480">
+        <span class="meta">06 · CSS + JS</span>
+        <strong>3D product flip</strong>
+        <em>Scrolling spins a 3D object and swaps its label mid-turn.</em>
+      </a>
+      <a class="card" href="hyperspace-tunnel.html">
+        <img src="../assets/effects/07-hyperspace-tunnel.webp" alt="Hyperspace tunnel example render" loading="lazy" width="768" height="480">
+        <span class="meta">07 · CSS + JS</span>
+        <strong>Hyperspace tunnel</strong>
+        <em>Scroll flies you down a tunnel of media as the walls warp.</em>
+      </a>
+      <a class="card" href="clip-path-reveal.html">
+        <img src="../assets/effects/08-clip-path-reveal.webp" alt="Clip-path reveal example render" loading="lazy" width="768" height="480">
+        <span class="meta">08 · CSS + JS</span>
+        <strong>Clip-path reveal</strong>
+        <em>The hero opens from a thin line to the full frame as you scroll.</em>
+      </a>
+      <a class="card" href="cylinder-carousel.html">
+        <img src="../assets/effects/09-cylinder-carousel.webp" alt="Cylinder carousel example render" loading="lazy" width="768" height="480">
+        <span class="meta">09 · pure CSS</span>
+        <strong>Cylinder carousel</strong>
+        <em>Cards bent around a giant tilted 3D cylinder, rotating slowly.</em>
+      </a>
+      <a class="card" href="agentic-build.html">
+        <img src="../assets/effects/10-agentic-build.webp" alt="Agentic build example render" loading="lazy" width="768" height="480">
+        <span class="meta">10 · CSS + JS</span>
+        <strong>Agentic build</strong>
+        <em>A swarm of cursors draws the page into existence as you scroll.</em>
+      </a>
+  </div>
+  </section>
+</main>
+<footer>agent-skills-hub · examples generated from the two design docs</footer>
+</body>
+</html>

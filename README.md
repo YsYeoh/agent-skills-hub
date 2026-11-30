@@ -12,13 +12,15 @@ clear categories so they're easy to find and reuse.
 mixing skills without them fighting each other.
 
 **Need a less flat background?** See [`DESIGN-KEYWORDS.md`](DESIGN-KEYWORDS.md) for 22 background
-design keywords, each with a ready-to-paste prompt fragment, a full sample prompt and a rendered
-example of the style, plus grouping and pairing rules.
+design keywords, each with a ready-to-paste prompt fragment, a full sample prompt, a rendered
+example of the style, plus grouping and pairing rules — and a link to a working HTML page for it
+in [`examples/`](examples/index.html).
 
 **Need motion, not just a surface?** See [`DESIGN-EFFECTS.md`](DESIGN-EFFECTS.md) for 10 website
 effects that don't feel like AI slop (liquid cursor reveal, genie scroll, hyperspace tunnel,
-agentic build…), each with the idea behind it, a ready-to-paste prompt fragment and a rendered
-sample, plus the three rules that separate them from decorative motion.
+agentic build…), each with the idea behind it, a ready-to-paste prompt fragment, a rendered
+example and a working HTML page in [`examples/`](examples/index.html), plus the three rules that separate them from
+decorative motion.
 
 **Building a whole site?** Start from [`authored/website-starter`](authored/website-starter/SKILL.md):
 a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist

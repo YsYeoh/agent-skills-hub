@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic build — website background example</title>
+<meta name="description" content="Self-contained HTML example of the agentic build website effect, from DESIGN-EFFECTS.md.">
+<!--
+  Agentic build  ·  website effect 10/10
+  One file, no build step, no external CSS/JS/fonts, no network requests.
+  Open it directly: open agentic-build.html
+  Prompt and notes: DESIGN-EFFECTS.md
+-->
+<style>
+
+:root{
+  --ink:#0b1220; --paper:#ffffff; --slate:#5b6478; --line:#e4e7ee;
+  --navy:#0b1f33; --teal:#17b8a6; --amber:#f5a524;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.site-head{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;
+  justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,56px)}
+.brand{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand i{width:11px;height:11px;border-radius:3px;background:var(--amber);display:block}
+.nav{display:flex;gap:22px;font-size:14px}
+.nav a{text-decoration:none;opacity:.75}
+.nav a:hover{opacity:1;text-decoration:underline}
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;
+  text-align:center;overflow:hidden;isolation:isolate}
+.hero-inner{position:relative;z-index:3;max-width:880px;padding:110px 24px 80px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  opacity:.7;margin:0 0 18px}
+h1{font-size:clamp(34px,6.2vw,74px);line-height:1.03;letter-spacing:-.02em;
+  margin:0 0 20px;font-weight:800}
+.lede{font-size:clamp(16px,2vw,20px);max-width:56ch;margin:0 auto 30px;opacity:.85}
+.btn{display:inline-block;background:var(--amber);color:#1a1200;font-weight:700;
+  font-size:15px;text-decoration:none;padding:13px 26px;border-radius:999px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;
+  margin-left:10px}
+.bg{position:absolute;inset:0;z-index:-1}
+.content{max-width:70ch;margin:0 auto;padding:76px 24px}
+.content h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 18px}
+.content p{color:var(--slate);margin:0 0 18px}
+.note{border-left:3px solid var(--teal);padding:2px 0 2px 16px;color:var(--slate);
+  font-size:15px}
+.site-foot{border-top:1px solid var(--line);padding:26px 24px 60px;text-align:center;
+  color:var(--slate);font-size:13.5px}
+.site-foot a{color:var(--teal)}
+@media (max-width:640px){ .nav{display:none} }
+
+/* ---- Agentic build ---- */
+.site-lines{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:1;width:min(86vw,760px);display:grid;
+  grid-template-columns:repeat(6,1fr);gap:10px}
+.site-lines i{display:block;height:34px;border-radius:7px;background:rgba(255,255,255,.10);
+  border:1px dashed rgba(255,255,255,.28);opacity:0;
+  transform:scale(.86);transition:opacity .4s,transform .4s,background-color .4s}
+.site-lines i.on{opacity:1;transform:none;background:rgba(23,184,166,.30);
+  border-style:solid;border-color:rgba(23,184,166,.75)}
+.cursors{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cur{position:absolute;font:700 11px/1 ui-monospace,monospace;color:#04121a;
+  padding:5px 9px;border-radius:999px;white-space:nowrap;
+  transition:left 1.4s ease-in-out,top 1.4s ease-in-out}
+.cur::before{content:"";position:absolute;left:-7px;top:-7px;width:0;height:0;
+  border-left:9px solid currentColor;border-top:5px solid transparent;
+  border-bottom:5px solid transparent;transform:rotate(-20deg)}
+.a{background:#17b8a6;color:#17b8a6}
+.a{color:#04121a}
+.b{background:#f5a524;color:#f5a524}
+.b{color:#1a1200}
+.c{background:#a78bfa;color:#a78bfa}
+.c{color:#160b2a}
+.hero{color:#eaf6ff}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="index.html"><i></i>Example Co</a>
+  <nav class="nav">
+    <a href="index.html">All examples</a>
+    <a href="../DESIGN-EFFECTS.md">Prompt</a>
+    <a href="#content">Content</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+
+<div class="site-lines" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="cursors" aria-hidden="true">
+    <span class="cur a">agent-1</span><span class="cur b">agent-2</span>
+    <span class="cur c">agent-3</span>
+  </div>
+    <div class="hero-inner">
+      <p class="eyebrow">Website effect 10 of 10</p>
+      <h1>Watch it get built</h1>
+      <p class="lede">Blocks appear where each cursor touches, so the animation is the production process rather than a loop laid over finished work.</p>
+      <p><a class="btn" href="#content">See it in place</a><a class="btn ghost" href="index.html">All examples</a></p>
+    </div>
+  </section>
+
+  <section class="content" id="content">
+    <h2>What you are looking at</h2>
+    <p>A swarm of cursors draws the page into existence as you scroll. This page is the whole demonstration: the style lives in one CSS rule
+      set, the copy around it is ordinary, and nothing here loads from the network.</p>
+    <p class="note">Take the hero as the pattern: put the style behind the section, keep the type plain,
+      and never rely on the background for contrast you have not checked.</p>
+    <p>Ready-made prompt for this style is in <a href="../DESIGN-EFFECTS.md">DESIGN-EFFECTS.md</a>, and the index of all
+      32 examples is <a href="index.html">here</a>.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  Agentic build · 10 website effects ·
+  agent-skills-hub <a href="../README.md">README</a>
+</footer>
+
+<script>
+var lines=document.querySelectorAll('.site-lines i');
+var cursors=document.querySelectorAll('.cur');
+var i=0, step=0;
+function tick(){
+  if(i<lines.length){ lines[i].classList.add('on'); i++; }
+  var c=cursors[step%cursors.length];
+  if(c && lines[i]){ var r=lines[Math.min(i,lines.length-1)];
+    c.style.left=(r.getBoundingClientRect().left+window.scrollX+40)+'px';
+    c.style.top=(r.getBoundingClientRect().top+window.scrollY-6)+'px'; }
+  step++;
+  if(i<lines.length || step<60) setTimeout(tick, i<lines.length? 170 : 600);
+  else { lines.forEach(function(l){l.classList.remove('on');}); i=0; setTimeout(tick,900); }
+}
+setTimeout(tick,400);
+</script>
+</body>
+</html>

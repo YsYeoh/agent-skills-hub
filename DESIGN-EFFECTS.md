@@ -34,20 +34,28 @@ One render per effect, made with the sample prompt under its name below.
 
 ![All 10 website effects at a glance](assets/effects/00-all-10-effects-overview.webp)
 
+## Run it in a browser
+
+Each effect links to a working page: one self-contained HTML file with the effect in a single
+labelled rule set. Four of the ten need a short vanilla JavaScript block because they follow the
+pointer or scroll position; the other six are pure CSS. Open
+[`examples/index.html`](examples/index.html) for all 32 examples (backgrounds and effects
+together).
+
 ## The 10
 
-| #  | Effect                 | Site shown in the reel        | AI-ready prompt fragment |
-|----|------------------------|-------------------------------|--------------------------|
-| 1  | Liquid cursor reveal   | Lando Norris (lando)          | portrait under a rippling liquid surface, cursor wake parting the pixels to reveal a second image |
-| 2  | 3D page flythrough     | Shopify Editions Fall '24     | a whole web page tilted back into 3D over a blueprint grid, floating cards receding into depth |
-| 3  | Object click momentum  | Lusion                        | colourful 3D jack shapes tumbling with motion trails, knocked apart by a cursor |
-| 4  | Particle disintegration| Igloo                         | a 3D form built from hundreds of thousands of silver particles dispersing where the cursor passes |
-| 5  | Genie scroll           | Expedia; Synchronized Studio  | cards pinching inward at the middle like the Mac genie effect, snapping back flat |
-| 6  | 3D product flip        | Mana                          | a beverage can spinning with its label swapping mid-turn, slight motion blur |
-| 7  | Hyperspace tunnel      | (not named)                   | a tunnel of image tiles rushing at the viewer, radial warp streaks to a black vanishing point |
-| 8  | Clip-path reveal       | Metalab                       | a dark page emerging from a thin slit mask that opens into a star |
-| 9  | Cylinder carousel      | Outpost Studios               | project cards bent around a large tilted 3D cylinder, wrapping away in depth |
-| 10 | Agentic build          | Sahir's portfolio             | many cursors drawing wireframe boxes and UI cards onto a dark screen at once |
+| #  | Effect                 | Site shown in the reel        | AI-ready prompt fragment | HTML example |
+|----|------------------------|-------------------------------|--------------------------|------|
+| 1  | Liquid cursor reveal   | Lando Norris (lando)          | portrait under a rippling liquid surface, cursor wake parting the pixels to reveal a second image | [open](examples/liquid-cursor-reveal.html) |
+| 2  | 3D page flythrough     | Shopify Editions Fall '24     | a whole web page tilted back into 3D over a blueprint grid, floating cards receding into depth | [open](examples/3d-page-flythrough.html) |
+| 3  | Object click momentum  | Lusion                        | colourful 3D jack shapes tumbling with motion trails, knocked apart by a cursor | [open](examples/object-click-momentum.html) |
+| 4  | Particle disintegration| Igloo                         | a 3D form built from hundreds of thousands of silver particles dispersing where the cursor passes | [open](examples/particle-disintegration.html) |
+| 5  | Genie scroll           | Expedia; Synchronized Studio  | cards pinching inward at the middle like the Mac genie effect, snapping back flat | [open](examples/genie-scroll.html) |
+| 6  | 3D product flip        | Mana                          | a beverage can spinning with its label swapping mid-turn, slight motion blur | [open](examples/3d-product-flip.html) |
+| 7  | Hyperspace tunnel      | (not named)                   | a tunnel of image tiles rushing at the viewer, radial warp streaks to a black vanishing point | [open](examples/hyperspace-tunnel.html) |
+| 8  | Clip-path reveal       | Metalab                       | a dark page emerging from a thin slit mask that opens into a star | [open](examples/clip-path-reveal.html) |
+| 9  | Cylinder carousel      | Outpost Studios               | project cards bent around a large tilted 3D cylinder, wrapping away in depth | [open](examples/cylinder-carousel.html) |
+| 10 | Agentic build          | Sahir's portfolio             | many cursors drawing wireframe boxes and UI cards onto a dark screen at once | [open](examples/agentic-build.html) |
 
 The on-screen list spells #8 **Clip-path reveal** (the audio transcribes as "click path
 reveal", same thing).

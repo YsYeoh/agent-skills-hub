@@ -14,32 +14,39 @@ One render per keyword, made with the sample prompt under its name below.
 
 ![All 22 background styles at a glance](assets/backgrounds/00-all-22-overview.webp)
 
+## Run it in a browser
+
+Every keyword above links to a working page: one self-contained HTML file with the style in a
+single labelled rule set, no build step and no network requests. Open
+[`examples/index.html`](examples/index.html) for all 22 at once, or open any single file
+straight from disk.
+
 ## The 22
 
-| #  | Keyword                | Category    | AI-ready prompt fragment |
-|----|------------------------|-------------|--------------------------|
-| 1  | Felt texture           | Texture     | soft felt fabric texture background, fuzzy woven surface |
-| 2  | Fluted glass           | Material    | fluted reeded glass panel background, ribbed translucent glass |
-| 3  | Thermal gradients      | Gradient    | thermal camera heatmap gradient background, orange-to-blue IR gradient |
-| 4  | Water ripples          | Nature      | caustic water ripple background, sunlight refraction on pool surface |
-| 5  | Speckled graphite      | Texture     | speckled graphite stone background, dark grey mineral flecks |
-| 6  | Single-hue landscapes  | Photography | monochrome single-hue landscape background, tonal blue hills |
-| 7  | Blueprint grids        | Technical   | blueprint grid background, cyan technical drafting lines |
-| 8  | Halftone               | Print       | halftone dot pattern background, vintage CMYK screen print |
-| 9  | Grainy gradients       | Gradient    | grainy noisy gradient background, film grain colour wash |
-| 10 | Grass texture          | Nature      | close-up grass texture background, macro lawn blades |
-| 11 | Dithered images        | Retro       | dithered pixel image background, 1-bit ordered dither retro art |
-| 12 | Paper texture          | Texture     | textured paper background, uncoated recycled paper grain |
-| 13 | Contour lines          | Technical   | topographic contour line background, elevation map lines |
-| 14 | Cloud sky              | Nature      | soft cloud sky background, pastel atmosphere backdrop |
-| 15 | Pixel mosaics          | Retro       | pixel mosaic background, blocky low-res tile art |
-| 16 | Lens distortion        | Photo fx    | lens distortion background, barrel warp chromatic edge blur |
-| 17 | Stippled gradients     | Illustration| stippled dot gradient background, pointillism shading |
-| 18 | Square-dot grids       | Technical   | square dot grid background, dotted matrix paper |
-| 19 | Blurred photos         | Photo fx    | heavily blurred photo background, soft bokeh colour field |
-| 20 | Iridescent shapes      | Abstract    | iridescent holographic shape background, oil-slick rainbow forms |
-| 21 | Impressionist paintings| Art         | impressionist painting background, visible brushstroke colour field |
-| 22 | ASCII and pixels       | Retro       | ASCII art character background, monospace terminal glyphs |
+| #  | Keyword                | Category    | AI-ready prompt fragment | HTML example |
+|----|------------------------|-------------|--------------------------|------|
+| 1  | Felt texture           | Texture     | soft felt fabric texture background, fuzzy woven surface | [open](examples/felt-texture.html) |
+| 2  | Fluted glass           | Material    | fluted reeded glass panel background, ribbed translucent glass | [open](examples/fluted-glass.html) |
+| 3  | Thermal gradients      | Gradient    | thermal camera heatmap gradient background, orange-to-blue IR gradient | [open](examples/thermal-gradients.html) |
+| 4  | Water ripples          | Nature      | caustic water ripple background, sunlight refraction on pool surface | [open](examples/water-ripples.html) |
+| 5  | Speckled graphite      | Texture     | speckled graphite stone background, dark grey mineral flecks | [open](examples/speckled-graphite.html) |
+| 6  | Single-hue landscapes  | Photography | monochrome single-hue landscape background, tonal blue hills | [open](examples/single-hue-landscapes.html) |
+| 7  | Blueprint grids        | Technical   | blueprint grid background, cyan technical drafting lines | [open](examples/blueprint-grids.html) |
+| 8  | Halftone               | Print       | halftone dot pattern background, vintage CMYK screen print | [open](examples/halftone.html) |
+| 9  | Grainy gradients       | Gradient    | grainy noisy gradient background, film grain colour wash | [open](examples/grainy-gradients.html) |
+| 10 | Grass texture          | Nature      | close-up grass texture background, macro lawn blades | [open](examples/grass-texture.html) |
+| 11 | Dithered images        | Retro       | dithered pixel image background, 1-bit ordered dither retro art | [open](examples/dithered-images.html) |
+| 12 | Paper texture          | Texture     | textured paper background, uncoated recycled paper grain | [open](examples/paper-texture.html) |
+| 13 | Contour lines          | Technical   | topographic contour line background, elevation map lines | [open](examples/contour-lines.html) |
+| 14 | Cloud sky              | Nature      | soft cloud sky background, pastel atmosphere backdrop | [open](examples/cloud-sky.html) |
+| 15 | Pixel mosaics          | Retro       | pixel mosaic background, blocky low-res tile art | [open](examples/pixel-mosaics.html) |
+| 16 | Lens distortion        | Photo fx    | lens distortion background, barrel warp chromatic edge blur | [open](examples/lens-distortion.html) |
+| 17 | Stippled gradients     | Illustration| stippled dot gradient background, pointillism shading | [open](examples/stippled-gradients.html) |
+| 18 | Square-dot grids       | Technical   | square dot grid background, dotted matrix paper | [open](examples/square-dot-grids.html) |
+| 19 | Blurred photos         | Photo fx    | heavily blurred photo background, soft bokeh colour field | [open](examples/blurred-photos.html) |
+| 20 | Iridescent shapes      | Abstract    | iridescent holographic shape background, oil-slick rainbow forms | [open](examples/iridescent-shapes.html) |
+| 21 | Impressionist paintings| Art         | impressionist painting background, visible brushstroke colour field | [open](examples/impressionist-paintings.html) |
+| 22 | ASCII and pixels       | Retro       | ASCII art character background, monospace terminal glyphs | [open](examples/ascii-and-pixels.html) |
 
 ## Grouped by what they are
 
