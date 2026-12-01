@@ -31,6 +31,12 @@ presets (laptop push-in, kinetic headline, cursor tag, split-screen reveal, scre
 its own line, its timing recipe and a live page in [`examples/launch/`](examples/launch/index.html)
 where the preset runs on a mock product UI and the readout measures it.
 
+**Moving a single component?** See [`MOTION-EFFECTS.md`](MOTION-EFFECTS.md) for 20 motion design
+effects (zoom through, pop-in, count-up, kinetic typography, light sweep, impact shake…), grouped into
+transitions, arrival, surface and data, each with the reel's own "when you'd use it" line, a
+ready-to-paste prompt fragment and a live page in [`examples/motion/`](examples/motion/index.html)
+where the effect runs and the readout measures it.
+
 **Building a whole site?** Start from [`authored/website-starter`](authored/website-starter/SKILL.md):
 a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist
 covering SEO, AEO, legal pages, accessibility, performance and security.

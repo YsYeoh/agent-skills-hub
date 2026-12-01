@@ -1820,6 +1820,7 @@ footer a{{color:var(--teal-ink)}}
     <a class="b" href="../DESIGN-EFFECTS.md">10 effect prompts</a>
     <a href="ux/index.html">19 UX &amp; animation rigs</a>
     <a class="b" href="launch/index.html">17 launch presets</a>
+    <a href="motion/index.html">20 motion effects</a>
     <a href="README.md">How to reuse them</a>
   </div>
 </header>
@@ -1827,8 +1828,8 @@ footer a{{color:var(--teal-ink)}}
 {chr(10).join(body)}
 </main>
 <footer>agent-skills-hub · this set generated from the two design docs by <code>.gen_examples.py</code>,
-the 19 rigs by <code>.gen_ux.py</code>, the 17 presets by <code>.gen_launch.py</code> · no images,
-no build step, no network</footer>
+the 19 rigs by <code>.gen_ux.py</code>, the 17 presets by <code>.gen_launch.py</code>,
+the 20 motion effects by <code>.gen_motion.py</code> · no images, no build step, no network</footer>
 </body>
 </html>
 """
@@ -1844,6 +1845,9 @@ There is a second set in [`ux/`](ux/README.md): 19 before/after rigs, one per pr
 
 A third set lives in [`launch/`](launch/README.md): 17 live launch video presets, one per item in
 `LAUNCH-PRESETS.md`, each running on a mock product UI with a measured readout.
+
+A fourth set lives in [`motion/`](motion/README.md): 20 motion design effects, one per item in
+`MOTION-EFFECTS.md`, each running on a mock product UI with a measured readout.
 
 ## Open one
 
