@@ -31,6 +31,8 @@ presets (laptop push-in, kinetic headline, cursor tag, split-screen reveal, scre
 its own line, its timing recipe and a live page in [`examples/launch/`](examples/launch/index.html)
 where the preset runs on a mock product UI and the readout measures it.
 
+**Site moves cheap though it looks fine?** See [`UI-ANIMATIONS.md`](UI-ANIMATIONS.md) for 13 microinteractions (button press, tab indicator, number counter, magnetic buttons, animated undo…), each with the reel's own line and a live page in [`examples/micro/`](examples/micro/index.html).
+
 **Moving a single component?** See [`MOTION-EFFECTS.md`](MOTION-EFFECTS.md) for 20 motion design
 effects (zoom through, pop-in, count-up, kinetic typography, light sweep, impact shake…), grouped into
 transitions, arrival, surface and data, each with the reel's own "when you'd use it" line, a

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button press | Microinteraction 1 of 13</title><meta name="description" content="Button press: When someone clicks a button, it should shrink a little, then spring back. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}
+header{padding:28px 24px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}
+.stage{max-width:980px;margin:0 auto 24px;height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}
+.btn,button{font:600 15px system-ui;padding:12px 20px;border-radius:999px;border:1px solid #3a556f;background:#f5a524;color:#221700;cursor:pointer}
+.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}
+nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}
+</style></head><body>
+<header><p>Microinteraction 1 of 13 - same design, same layout, only motion changes</p><h1>Button press</h1><p>When someone clicks a button, it should shrink a little, then spring back.</p>
+<p><b>Frame note:</b> scale 1.00 to 0.96 and spring back. <b>Prompt fragment:</b> A button that compresses 4 percent on press and springs back with a short overshoot, so the click lands physically.</p></header>
+<div class="stage" id="stage"><button id="t" class="demo-btn">Save changes</button></div>
+<div class="readout"><span id="r1">readout: scale 0.96</span><span>runs on load</span><span>no images</span><span id="r2"></span></div>
+<nav><a href="index.html">Index</a><a href="button-press.html">1. Button press</a><a href="tab-indicator.html">2. Tab indicator</a><a href="number-counter.html">3. Number counter</a><a href="expanding-cards.html">4. Expanding cards</a><a href="magnetic-buttons.html">5. Magnetic buttons</a><a href="mouse-spotlight.html">6. Mouse spotlight</a><a href="icon-morphing.html">7. Icon morphing</a><a href="expanding-buttons.html">8. Expanding buttons</a><a href="slide-direction.html">9. Slide direction</a><a href="animated-sorting.html">10. Animated sorting</a><a href="drag-and-drop.html">11. Drag and drop</a><a href="interruptible-animations.html">12. Interruptible animations</a><a href="animated-undo.html">13. Animated undo</a></nav>
+<script>let t=document.getElementById("t");let s=performance.now();t.onpointerdown=()=>t.style.transform="scale(.96)";t.onpointerup=t.onpointerleave=()=>t.style.transform="scale(1.02)";setTimeout(()=>t.style.transform="scale(1)",120);t.style.transition="transform .18s cubic-bezier(.34,1.56,.64,1)";requestAnimationFrame(()=>{let el=document.querySelector(".stage");document.getElementById("r2").textContent="stage "+Math.round(el.getBoundingClientRect().width)+"x"+Math.round(el.getBoundingClientRect().height)})</script>
+</body></html>
