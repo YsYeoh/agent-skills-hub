@@ -33,6 +33,8 @@ where the preset runs on a mock product UI and the readout measures it.
 
 **Site moves cheap though it looks fine?** See [`UI-ANIMATIONS.md`](UI-ANIMATIONS.md) for 13 microinteractions (button press, tab indicator, number counter, magnetic buttons, animated undo…), each with the reel's own line and a live page in [`examples/micro/`](examples/micro/index.html).
 
+**3D work without opening Blender?** See [`AGENT-3D-TOOLS.md`](AGENT-3D-TOOLS.md) for 7 AI-agent GitHub projects (Forma/Sculta models over MCP, Hullyeah cleans and builds collision, BoneDry rigs, Jolteon renders from the terminal, make-the-film writes its own renderer…), each with the reel's own line and a verified repo link, plus the `agent-3d-models` skill in [`authored/agent-3d-models`](authored/agent-3d-models/SKILL.md).
+
 **Moving a single component?** See [`MOTION-EFFECTS.md`](MOTION-EFFECTS.md) for 20 motion design
 effects (zoom through, pop-in, count-up, kinetic typography, light sweep, impact shake…), grouped into
 transitions, arrival, surface and data, each with the reel's own "when you'd use it" line, a
@@ -166,7 +168,9 @@ _Entries get added as skills are gathered. Format: `name` — one-line summary (
 | UI/UX & Frontend Design | [stageshow](https://github.com/benjitaylor/skills/blob/main/stageshow/SKILL.md) | Build faux product UI that looks like the real thing: stills, feature cards, cursor demos and bento grids in React, with composition/motion guidance and tools that film the result so the agent can check its own work. |
 | General / Meta Skills | [hex-personal-commands](https://github.com/anomalyco/hex/blob/main/skills/hex-personal-commands/SKILL.md) | Configure Hex's personal deterministic transcript transformations in `~/.config/hex/hex.config.ts`, verified with `hex commands check`. |
 | Game Development | [claude-code-game-studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Turn Claude Code into a full game dev studio: 49 agents in three tiers (directors → department leads → specialists), 74 workflow skills (`/design-system`, `/create-epics`, `/dev-story`, `/qa-plan`, `/release-checklist`, `/team-*`), 15 validation hooks, 14 path-scoped coding rules and 62 document templates. Engine sets for Godot 4, Unity and Unreal 5. |
-| Authored in this hub | [website-starter](authored/website-starter/SKILL.md) | Written in this hub: a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist (SEO, AEO, legal pages, accessibility, performance, security) and legal-page outlines. (1 skill) |
+| Authored in this hub | [website-starter](authored/website-starter/SKILL.md) | Written in this hub: a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist (SEO, AEO, legal pages, accessibility, performance, security) and legal-page outlines. |
+| Authored in this hub | [microinteractions](authored/microinteractions/SKILL.md) | Written in this hub: the 13 small UI animations from the microinteractions reel, when to use each and which limits to respect. |
+| Authored in this hub | [agent-3d-models](authored/agent-3d-models/SKILL.md) | Written in this hub: build 3D models without Blender using 7 AI-agent GitHub projects (Forma/Sculta, Hullyeah, BoneDry, Jolteon, make-the-film, BlendRelay, FreeCAD MCP). (3 skills) |
 
 ## Tools index
 
