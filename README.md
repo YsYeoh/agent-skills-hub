@@ -33,6 +33,10 @@ where the preset runs on a mock product UI and the readout measures it.
 
 **Site moves cheap though it looks fine?** See [`UI-ANIMATIONS.md`](UI-ANIMATIONS.md) for 13 microinteractions (button press, tab indicator, number counter, magnetic buttons, animated undo…), each with the reel's own line and a live page in [`examples/micro/`](examples/micro/index.html).
 
+**Same app, cheap or premium?** See [`MOTION-FIXES.md`](MOTION-FIXES.md) for 5 motion fixes (never linear / ease-out, 40 ms list stagger, button press scale 0.96, 200-300 ms, menus from the tapped button), each with the reel's own line and a live Cheap vs Premium page in [`examples/motion-fixes/`](examples/motion-fixes/index.html), plus the `motion-fixes` skill.
+
+**Make an app look professional and different?** See [`MOBILE-APP-PROFESSIONAL.md`](MOBILE-APP-PROFESSIONAL.md), a summary of all seven design reels in this hub (22 backgrounds, 10 effects, 19 principles, 20 motion effects, 13 microinteractions, 5 motion fixes, 17 launch presets) distilled into seven layers with a professional test checklist, plus the `professional-mobile-app` skill in [`authored/professional-mobile-app`](authored/professional-mobile-app/SKILL.md).
+
 **3D work without opening Blender?** See [`AGENT-3D-TOOLS.md`](AGENT-3D-TOOLS.md) for 7 AI-agent GitHub projects (Forma/Sculta models over MCP, Hullyeah cleans and builds collision, BoneDry rigs, Jolteon renders from the terminal, make-the-film writes its own renderer…), each with the reel's own line and a verified repo link, plus the `agent-3d-models` skill in [`authored/agent-3d-models`](authored/agent-3d-models/SKILL.md).
 
 **Moving a single component?** See [`MOTION-EFFECTS.md`](MOTION-EFFECTS.md) for 20 motion design
@@ -170,7 +174,9 @@ _Entries get added as skills are gathered. Format: `name` — one-line summary (
 | Game Development | [claude-code-game-studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | Turn Claude Code into a full game dev studio: 49 agents in three tiers (directors → department leads → specialists), 74 workflow skills (`/design-system`, `/create-epics`, `/dev-story`, `/qa-plan`, `/release-checklist`, `/team-*`), 15 validation hooks, 14 path-scoped coding rules and 62 document templates. Engine sets for Godot 4, Unity and Unreal 5. |
 | Authored in this hub | [website-starter](authored/website-starter/SKILL.md) | Written in this hub: a fill-in starting prompt for building a website with an agent, plus a MUST-pass launch checklist (SEO, AEO, legal pages, accessibility, performance, security) and legal-page outlines. |
 | Authored in this hub | [microinteractions](authored/microinteractions/SKILL.md) | Written in this hub: the 13 small UI animations from the microinteractions reel, when to use each and which limits to respect. |
-| Authored in this hub | [agent-3d-models](authored/agent-3d-models/SKILL.md) | Written in this hub: build 3D models without Blender using 7 AI-agent GitHub projects (Forma/Sculta, Hullyeah, BoneDry, Jolteon, make-the-film, BlendRelay, FreeCAD MCP). (3 skills) |
+| Authored in this hub | [agent-3d-models](authored/agent-3d-models/SKILL.md) | Written in this hub: build 3D models without Blender using 7 AI-agent GitHub projects (Forma/Sculta, Hullyeah, BoneDry, Jolteon, make-the-film, BlendRelay, FreeCAD MCP). (5 skills) |
+| Authored in this hub | [motion-fixes](authored/motion-fixes/SKILL.md) | Written in this hub: the 5 Cheap vs Premium motion fixes (ease-out, 40 ms stagger, press scale 0.96, 200-300 ms, menu from the tapped button) as app-wide defaults. |
+| Authored in this hub | [professional-mobile-app](authored/professional-mobile-app/SKILL.md) | Written in this hub: all seven design reels distilled into a seven-layer rulebook for making a mobile app look professional and different. |
 
 ## Tools index
 

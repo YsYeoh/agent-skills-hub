@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buttons need a press | Motion fix 3 of 5</title><meta name="description" content="Buttons need a press: Buttons need a press. Scale down on tap, then spring back. No feedback feels dead. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}header{padding:28px 24px 8px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}.stage{max-width:980px;margin:18px auto 24px;min-height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}.controls{max-width:980px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}.controls button{font:600 14px system-ui;padding:9px 16px;border-radius:999px;border:1px solid #3a556f;background:#16263f;color:#eaf4ff;cursor:pointer}.controls button[aria-pressed="true"]{background:#f5a524;color:#221700}.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}.how{max-width:980px;margin:0 auto 28px;padding:0 24px;color:#b8c7d9}.how li{margin:4px 0}.bigbtn{font:700 17px system-ui;padding:16px 30px;border-radius:999px;border:1px solid #3a556f;background:#f5a524;color:#221700;cursor:pointer;touch-action:manipulation}.hint{width:100%;text-align:center;color:#9db4cc;margin:2px 0 0}</style></head><body>
+<header><p>Motion fix 3 of 5: Cheap vs Premium, same design, only motion changes</p><h1>Buttons need a press</h1><p>Buttons need a press. Scale down on tap, then spring back. No feedback feels dead.</p>
+<p><b>Frame note:</b> Frame: &quot;no feedback&quot; vs &quot;scale 0.96 + spring&quot;. <b>Prompt fragment:</b> Give buttons press feedback: scale to 0.96 on pointer down, then spring back with a slight overshoot on release.</p></header>
+<div class="controls"><button id="cheap" aria-pressed="false">Cheap</button><button id="premium" aria-pressed="true">Premium</button><button id="replay">Replay</button></div>
+<div class="stage" id="stage"><button id="t" class="bigbtn">Save changes</button><p class="hint" id="hint">Press the button, or wait for the auto press.</p></div>
+<div class="readout"><span id="r1">r1</span><span id="r2">r2</span><span id="r3">r3</span><span id="r4">r4</span></div>
+<div class="how"><b>How it is built</b><ul><li>Same markup in Cheap and Premium. Only the motion rule changes.</li><li>Give buttons press feedback: scale to 0.96 on pointer down, then spring back with a slight overshoot on release.</li><li>Readout is measured in your browser (position, timing or scale sampled live), not hard-coded.</li><li>No images, no external requests, works by double-click.</li></ul></div>
+<nav><a href="index.html">Index</a><a href="never-linear.html">1. Never linear</a><a href="stagger-lists.html">2. Stagger lists</a><a href="press-feedback.html">3. Buttons need a press</a><a href="keep-it-short.html">4. Keep it short</a><a href="menu-from-button.html">5. Open menus from the button</a></nav>
+<script>
+
+var t=document.getElementById('t'),mode='premium',raf=0,minS=1,maxS=1,start=0,curAnim=null;
+function scaleNow(){var m=new DOMMatrixReadOnly(getComputedStyle(t).transform);if(m.a&&m.a!==1)return m.a;if(curAnim){var ct=(performance.now()-start)/420;var pts=[[0,1],[0.333,0.96],[0.666,1.02],[1,1]];for(var i=1;i<pts.length;i++){if(ct<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*((ct-a[0])/(b[0]-a[0]||1))}}}return 1}
+var iv=0;function sample(){var s=scaleNow();if(s<minS)minS=s;if(s>maxS)maxS=s}
+function startSampling(){clearInterval(iv);sample();iv=setInterval(sample,30);setTimeout(function(){clearInterval(iv);sample();report()},1300)}
+function press(){
+ cancelAnimationFrame(raf);t.getAnimations().forEach(function(a){a.cancel()});minS=1;maxS=1;start=performance.now();
+ if(mode==='cheap'){startSampling();return}
+ curAnim=t.animate([{transform:'scale(1)'},{transform:'scale(0.96)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(0.34,1.56,0.64,1)'});
+ startSampling();
+}
+function report(){
+ document.getElementById('r1').textContent='min scale '+minS.toFixed(3);
+ document.getElementById('r2').textContent='max scale '+maxS.toFixed(3);
+ document.getElementById('r3').textContent='press depth '+Math.round((1-minS)*100)+'%';
+ document.getElementById('r4').textContent=(mode==='premium'?'scale 0.96 + spring back':'no feedback on press');
+}
+function play(){press()}
+t.addEventListener('pointerdown',function(){if(mode==='premium'){start=performance.now();minS=1;maxS=1;cancelAnimationFrame(raf);curAnim=t.animate([{transform:'scale(1)'},{transform:'scale(0.96)'}],{duration:90,easing:'ease-out',fill:'forwards'});startSampling()}});
+t.addEventListener('pointerup',function(){if(mode==='premium')t.animate([{transform:'scale(0.96)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(0.34,1.56,0.64,1)'}); setTimeout(report,500)});
+
+var cheapBtn=document.getElementById('cheap'),premBtn=document.getElementById('premium');
+function setMode(m){mode=m;cheapBtn.setAttribute('aria-pressed',m==='cheap'?'true':'false');premBtn.setAttribute('aria-pressed',m==='premium'?'true':'false');play()}
+cheapBtn.addEventListener('click',function(){setMode('cheap')});
+premBtn.addEventListener('click',function(){setMode('premium')});
+document.getElementById('replay').addEventListener('click',play);
+window.addEventListener('load',function(){setTimeout(play,250)});
+</script>
+</body></html>

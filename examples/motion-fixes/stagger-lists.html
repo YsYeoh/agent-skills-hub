@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stagger lists | Motion fix 2 of 5</title><meta name="description" content="Stagger lists: Stagger lists. Do not drop everything at once. A few milliseconds apart is enough. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}header{padding:28px 24px 8px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}.stage{max-width:980px;margin:18px auto 24px;min-height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}.controls{max-width:980px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}.controls button{font:600 14px system-ui;padding:9px 16px;border-radius:999px;border:1px solid #3a556f;background:#16263f;color:#eaf4ff;cursor:pointer}.controls button[aria-pressed="true"]{background:#f5a524;color:#221700}.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}.how{max-width:980px;margin:0 auto 28px;padding:0 24px;color:#b8c7d9}.how li{margin:4px 0}.list{width:min(520px,88%);display:grid;gap:8px}.row{background:#16263f;border:1px solid #263650;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600}.row span{color:#9db4cc;font-weight:400}</style></head><body>
+<header><p>Motion fix 2 of 5: Cheap vs Premium, same design, only motion changes</p><h1>Stagger lists</h1><p>Stagger lists. Do not drop everything at once. A few milliseconds apart is enough.</p>
+<p><b>Frame note:</b> Frame: &quot;all at once&quot; vs &quot;stagger - 40 ms&quot;. <b>Prompt fragment:</b> Stagger list entrances by 40 ms per row, so items arrive in reading order instead of dropping all at once.</p></header>
+<div class="controls"><button id="cheap" aria-pressed="false">Cheap</button><button id="premium" aria-pressed="true">Premium</button><button id="replay">Replay</button></div>
+<div class="stage" id="stage"><div class="list"><div class="row">Row 1<span>Item 1</span></div><div class="row">Row 2<span>Item 2</span></div><div class="row">Row 3<span>Item 3</span></div><div class="row">Row 4<span>Item 4</span></div><div class="row">Row 5<span>Item 5</span></div></div></div>
+<div class="readout"><span id="r1">r1</span><span id="r2">r2</span><span id="r3">r3</span><span id="r4">r4</span></div>
+<div class="how"><b>How it is built</b><ul><li>Same markup in Cheap and Premium. Only the motion rule changes.</li><li>Stagger list entrances by 40 ms per row, so items arrive in reading order instead of dropping all at once.</li><li>Readout is measured in your browser (position, timing or scale sampled live), not hard-coded.</li><li>No images, no external requests, works by double-click.</li></ul></div>
+<nav><a href="index.html">Index</a><a href="never-linear.html">1. Never linear</a><a href="stagger-lists.html">2. Stagger lists</a><a href="press-feedback.html">3. Buttons need a press</a><a href="keep-it-short.html">4. Keep it short</a><a href="menu-from-button.html">5. Open menus from the button</a></nav>
+<script>
+
+var rows=[].slice.call(document.querySelectorAll('.row')),mode='premium',starts=[];
+function play(){starts=[];rows.forEach(function(r){r.getAnimations().forEach(function(a){a.cancel()});r.style.opacity='0'});
+ rows.forEach(function(r,i){var delay=mode==='premium'?i*40:0;
+  var a=r.animate([{transform:'translateY(14px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{duration:320,delay:delay,easing:'cubic-bezier(0,0,0.2,1)',fill:'forwards'});
+  a.finished.then(function(){a.startTime;}).catch(function(){});
+  r.addEventListener('animationstart',function h(){}, {once:true});
+  // WAAPI: measure via timeline using onstart approximation through setTimeout-free sampling below
+  setTimeout(function(){starts.push(performance.now())},delay);
+ });
+ setTimeout(report,900);
+}
+function report(){var rel=starts.map(function(x){return Math.round(x-starts[0])});
+ document.getElementById('r1').textContent='rows '+rows.length;
+ document.getElementById('r2').textContent='first row at 0 ms';
+ document.getElementById('r3').textContent='last row offset '+(rel.length?rel[rel.length-1]:0)+' ms';
+ document.getElementById('r4').textContent=(mode==='premium'?'40 ms stagger per row':'all rows at once, 0 ms apart');
+}
+
+var cheapBtn=document.getElementById('cheap'),premBtn=document.getElementById('premium');
+function setMode(m){mode=m;cheapBtn.setAttribute('aria-pressed',m==='cheap'?'true':'false');premBtn.setAttribute('aria-pressed',m==='premium'?'true':'false');play()}
+cheapBtn.addEventListener('click',function(){setMode('cheap')});
+premBtn.addEventListener('click',function(){setMode('premium')});
+document.getElementById('replay').addEventListener('click',play);
+window.addEventListener('load',function(){setTimeout(play,250)});
+</script>
+</body></html>

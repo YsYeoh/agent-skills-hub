@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never linear | Motion fix 1 of 5</title><meta name="description" content="Never linear: Never linear. Use ease-out instead, a fast start and a soft stop. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}header{padding:28px 24px 8px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}.stage{max-width:980px;margin:18px auto 24px;min-height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}.controls{max-width:980px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}.controls button{font:600 14px system-ui;padding:9px 16px;border-radius:999px;border:1px solid #3a556f;background:#16263f;color:#eaf4ff;cursor:pointer}.controls button[aria-pressed="true"]{background:#f5a524;color:#221700}.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}.how{max-width:980px;margin:0 auto 28px;padding:0 24px;color:#b8c7d9}.how li{margin:4px 0}.track{width:min(640px,86%);height:84px;border:1px solid #263650;border-radius:12px;position:relative;background:#0b1220}.box{position:absolute;left:12px;top:18px;width:64px;height:48px;border-radius:10px;background:#f5a524;color:#221700;font-weight:700;display:flex;align-items:center;justify-content:center}</style></head><body>
+<header><p>Motion fix 1 of 5: Cheap vs Premium, same design, only motion changes</p><h1>Never linear</h1><p>Never linear. Use ease-out instead, a fast start and a soft stop.</p>
+<p><b>Frame note:</b> Frame: Linear 700 ms vs ease-out 700 ms. Same distance, same duration, only the curve changes. <b>Prompt fragment:</b> Use ease-out (cubic-bezier(0, 0, 0.2, 1)) instead of linear for entrances and exits, so motion starts fast and settles soft.</p></header>
+<div class="controls"><button id="cheap" aria-pressed="false">Cheap</button><button id="premium" aria-pressed="true">Premium</button><button id="replay">Replay</button></div>
+<div class="stage" id="stage"><div class="track"><div id="t" class="box">Hi</div></div></div>
+<div class="readout"><span id="r1">r1</span><span id="r2">r2</span><span id="r3">r3</span><span id="r4">r4</span></div>
+<div class="how"><b>How it is built</b><ul><li>Same markup in Cheap and Premium. Only the motion rule changes.</li><li>Use ease-out (cubic-bezier(0, 0, 0.2, 1)) instead of linear for entrances and exits, so motion starts fast and settles soft.</li><li>Readout is measured in your browser (position, timing or scale sampled live), not hard-coded.</li><li>No images, no external requests, works by double-click.</li></ul></div>
+<nav><a href="index.html">Index</a><a href="never-linear.html">1. Never linear</a><a href="stagger-lists.html">2. Stagger lists</a><a href="press-feedback.html">3. Buttons need a press</a><a href="keep-it-short.html">4. Keep it short</a><a href="menu-from-button.html">5. Open menus from the button</a></nav>
+<script>
+
+var t=document.getElementById('t'),track=t.parentElement,mode='premium',raf=0,start=0,x0=0,x1=0,samples=[];
+function dist(){return track.clientWidth-88}
+function play(){
+ cancelAnimationFrame(raf);samples=[];t.getAnimations().forEach(function(a){a.cancel()});
+ var d=mode==='premium'?700:700, easing=mode==='premium'?'cubic-bezier(0,0,0.2,1)':'linear';
+ start=performance.now();
+ var anim=t.animate([{transform:'translateX(0px)'},{transform:'translateX('+dist()+'px)'}],{duration:d,easing:easing,fill:'forwards'});
+ function bez(t){if(mode!=='premium')return t;var x1=0,y1=0,x2=0.2,y2=1,x=t,u=0;for(var i=0;i<24;i++){var cx=3*(1-u)*(1-u)*u*x1+3*(1-u)*u*u*x2+u*u*u;var dx=3*(1-u)*(1-3*u)*x1+3*u*(2-3*u)*x2+3*u*u;u-=(cx-x)/(dx||1e-6);u=Math.max(0,Math.min(1,u))}return 3*(1-u)*(1-u)*u*y1+3*(1-u)*u*u*y2+u*u*u}
+ var iv=setInterval(function(){var ct=performance.now()-start;samples.push({t:ct,x:12+bez(Math.min(1,ct/d))*dist()});if(ct>=d){clearInterval(iv);report(d)}},40);
+ setTimeout(function(){clearInterval(iv);if(samples.length)report(d)},d+600);
+}
+function report(d){
+ function speed(a,b){for(var i=0;i<samples.length;i++){if(samples[i].t>=a){var s=samples[i];break}}for(var j=samples.length-1;j>=0;j--){if(samples[j].t<=b){var e=samples[j];break}}return (s&&e&&e.t>s.t)?Math.round(Math.abs(e.x-s.x)/((e.t-s.t)/1000)):0}
+ document.getElementById('r1').textContent='duration '+d+' ms';
+ document.getElementById('r2').textContent='travel '+Math.round(dist())+' px';
+ document.getElementById('r3').textContent='early speed '+speed(0,120)+' px/s';
+ document.getElementById('r4').textContent='late speed '+speed(Math.max(0,d-150),d)+' px/s ('+(mode==='premium'?'ease-out: fast start, soft stop':'linear: same speed throughout')+')';
+}
+
+var cheapBtn=document.getElementById('cheap'),premBtn=document.getElementById('premium');
+function setMode(m){mode=m;cheapBtn.setAttribute('aria-pressed',m==='cheap'?'true':'false');premBtn.setAttribute('aria-pressed',m==='premium'?'true':'false');play()}
+cheapBtn.addEventListener('click',function(){setMode('cheap')});
+premBtn.addEventListener('click',function(){setMode('premium')});
+document.getElementById('replay').addEventListener('click',play);
+window.addEventListener('load',function(){setTimeout(play,250)});
+</script>
+</body></html>

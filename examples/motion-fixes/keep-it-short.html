@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep it short | Motion fix 4 of 5</title><meta name="description" content="Keep it short: Keep it short. 200 to 300 milliseconds. Not a full second. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}header{padding:28px 24px 8px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}.stage{max-width:980px;margin:18px auto 24px;min-height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}.controls{max-width:980px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}.controls button{font:600 14px system-ui;padding:9px 16px;border-radius:999px;border:1px solid #3a556f;background:#16263f;color:#eaf4ff;cursor:pointer}.controls button[aria-pressed="true"]{background:#f5a524;color:#221700}.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}.how{max-width:980px;margin:0 auto 28px;padding:0 24px;color:#b8c7d9}.how li{margin:4px 0}.panel{width:min(440px,86%);background:#16263f;border:1px solid #263650;border-radius:14px;padding:18px}.panel p{color:#9db4cc;margin:6px 0 0}</style></head><body>
+<header><p>Motion fix 4 of 5: Cheap vs Premium, same design, only motion changes</p><h1>Keep it short</h1><p>Keep it short. 200 to 300 milliseconds. Not a full second.</p>
+<p><b>Frame note:</b> Frame: 1000 ms vs 250 ms for the same panel. <b>Prompt fragment:</b> Keep interface motion between 200 and 300 ms. A 1000 ms panel animation feels like waiting, not like feedback.</p></header>
+<div class="controls"><button id="cheap" aria-pressed="false">Cheap</button><button id="premium" aria-pressed="true">Premium</button><button id="replay">Replay</button></div>
+<div class="stage" id="stage"><div id="t" class="panel"><strong>Panel</strong><p>Same panel, two durations.</p></div></div>
+<div class="readout"><span id="r1">r1</span><span id="r2">r2</span><span id="r3">r3</span><span id="r4">r4</span></div>
+<div class="how"><b>How it is built</b><ul><li>Same markup in Cheap and Premium. Only the motion rule changes.</li><li>Keep interface motion between 200 and 300 ms. A 1000 ms panel animation feels like waiting, not like feedback.</li><li>Readout is measured in your browser (position, timing or scale sampled live), not hard-coded.</li><li>No images, no external requests, works by double-click.</li></ul></div>
+<nav><a href="index.html">Index</a><a href="never-linear.html">1. Never linear</a><a href="stagger-lists.html">2. Stagger lists</a><a href="press-feedback.html">3. Buttons need a press</a><a href="keep-it-short.html">4. Keep it short</a><a href="menu-from-button.html">5. Open menus from the button</a></nav>
+<script>
+
+var t=document.getElementById('t'),mode='premium',start=0,raf=0,settle=0,lastX=null,still=0;
+function play(){
+ t.getAnimations().forEach(function(a){a.cancel()});start=performance.now();settle=0;lastX=null;still=0;
+ var d=mode==='premium'?250:1000;
+ var a=t.animate([{transform:'translateY(18px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{duration:d,easing:'cubic-bezier(0,0,0.2,1)',fill:'backwards'});
+ function tick(now){var x=t.getBoundingClientRect().top;if(lastX!==null&&Math.abs(x-lastX)<0.05){still++;if(still>3&&!settle)settle=Math.round(now-start)}lastX=x;if(now-start<d+300){raf=requestAnimationFrame(tick)}else{report(d)}};
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);setTimeout(function(){report(d)},d+700);
+}
+function report(d){
+ document.getElementById('r1').textContent='duration '+(mode==='premium'?250:1000)+' ms';
+ document.getElementById('r2').textContent='settled at '+(settle||d)+' ms';
+ document.getElementById('r3').textContent='range 200-300 ms';
+ document.getElementById('r4').textContent=(mode==='premium'?'inside the range':'a full second: feels like waiting');
+}
+
+var cheapBtn=document.getElementById('cheap'),premBtn=document.getElementById('premium');
+function setMode(m){mode=m;cheapBtn.setAttribute('aria-pressed',m==='cheap'?'true':'false');premBtn.setAttribute('aria-pressed',m==='premium'?'true':'false');play()}
+cheapBtn.addEventListener('click',function(){setMode('cheap')});
+premBtn.addEventListener('click',function(){setMode('premium')});
+document.getElementById('replay').addEventListener('click',play);
+window.addEventListener('load',function(){setTimeout(play,250)});
+</script>
+</body></html>

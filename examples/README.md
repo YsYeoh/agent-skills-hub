@@ -12,6 +12,9 @@ A third set lives in [`launch/`](launch/README.md): 17 live launch video presets
 A fourth set lives in [`motion/`](motion/README.md): 20 motion design effects, one per item in
 `MOTION-EFFECTS.md`, each running on a mock product UI with a measured readout.
 
+A fifth set lives in [`motion-fixes/`](motion-fixes/README.md): 5 Cheap vs Premium motion fixes, one per item in
+`MOTION-FIXES.md`, each toggling the same component between the cheap and premium motion with a measured readout.
+
 ## Open one
 
 No server needed. Double-click a file, or:

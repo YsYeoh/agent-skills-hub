@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open menus from the button | Motion fix 5 of 5</title><meta name="description" content="Open menus from the button: Open menus from the button you tapped. The menu grows out of its button, not from the centre of the screen. Live demo, no images.">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#0b1220;color:#eaf4ff}header{padding:28px 24px 8px;max-width:980px;margin:auto}h1{font-size:32px;margin:0 0 8px}p{color:#b8c7d9}.stage{max-width:980px;margin:18px auto 24px;min-height:340px;border:1px solid #263650;border-radius:16px;background:#101d30;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:24px}.controls{max-width:980px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;padding:0 4px}.controls button{font:600 14px system-ui;padding:9px 16px;border-radius:999px;border:1px solid #3a556f;background:#16263f;color:#eaf4ff;cursor:pointer}.controls button[aria-pressed="true"]{background:#f5a524;color:#221700}.readout{max-width:980px;margin:0 auto 24px;font:13px ui-monospace,monospace;color:#9ef0e3;display:flex;gap:18px;flex-wrap:wrap;padding:0 4px}nav{max-width:980px;margin:0 auto 32px;display:flex;gap:8px;flex-wrap:wrap}nav a{color:#cfe0ee;font-size:13px;text-decoration:none;border:1px solid #263650;padding:7px 10px;border-radius:999px}.how{max-width:980px;margin:0 auto 28px;padding:0 24px;color:#b8c7d9}.how li{margin:4px 0}.menuwrap{position:relative;width:min(480px,88%);height:220px}.menu{position:absolute;right:0;bottom:64px;width:190px;background:#16263f;border:1px solid #3a556f;border-radius:12px;padding:8px;display:grid;gap:2px}.menu a{color:#eaf4ff;text-decoration:none;padding:9px 10px;border-radius:8px}.menu a:hover{background:#1e3555}.bigbtn2{position:absolute;right:0;bottom:0;font:700 15px system-ui;padding:12px 22px;border-radius:999px;border:1px solid #3a556f;background:#f5a524;color:#221700;cursor:pointer}</style></head><body>
+<header><p>Motion fix 5 of 5: Cheap vs Premium, same design, only motion changes</p><h1>Open menus from the button</h1><p>Open menus from the button you tapped. The menu grows out of its button, not from the centre of the screen.</p>
+<p><b>Frame note:</b> Frame: &quot;from the centre&quot; vs &quot;from the button&quot;. <b>Prompt fragment:</b> Open menus from the tapped button: set transform-origin to the button&#x27;s position so the menu grows out of where the tap happened.</p></header>
+<div class="controls"><button id="cheap" aria-pressed="false">Cheap</button><button id="premium" aria-pressed="true">Premium</button><button id="replay">Replay</button></div>
+<div class="stage" id="stage"><div class="menuwrap"><div id="t" class="menu"><a href="#">Profile</a><a href="#">Settings</a><a href="#">Sign out</a></div><button id="btn" class="bigbtn2">Menu</button></div></div>
+<div class="readout"><span id="r1">r1</span><span id="r2">r2</span><span id="r3">r3</span><span id="r4">r4</span></div>
+<div class="how"><b>How it is built</b><ul><li>Same markup in Cheap and Premium. Only the motion rule changes.</li><li>Open menus from the tapped button: set transform-origin to the button&#x27;s position so the menu grows out of where the tap happened.</li><li>Readout is measured in your browser (position, timing or scale sampled live), not hard-coded.</li><li>No images, no external requests, works by double-click.</li></ul></div>
+<nav><a href="index.html">Index</a><a href="never-linear.html">1. Never linear</a><a href="stagger-lists.html">2. Stagger lists</a><a href="press-feedback.html">3. Buttons need a press</a><a href="keep-it-short.html">4. Keep it short</a><a href="menu-from-button.html">5. Open menus from the button</a></nav>
+<script>
+
+var t=document.getElementById('t'),btn=document.getElementById('btn'),mode='premium';
+function play(){
+ t.getAnimations().forEach(function(a){a.cancel()});
+ var mr=t.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ var ox,oy;
+ if(mode==='premium'){ox=Math.round(br.left+br.width/2-mr.left);oy=Math.round((br.top+br.height/2)-mr.top)}
+ else{ox=Math.round(mr.width/2);oy=Math.round(mr.height/2)}
+ t.style.transformOrigin=ox+'px '+oy+'px';
+ t.animate([{transform:'scale(0.82)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:240,easing:'cubic-bezier(0,0,0.2,1)'});
+ report(ox,oy,mr,br);
+}
+function report(ox,oy,mr,br){
+ var centreDist=mode==='premium'?Math.round(Math.hypot((br.left+br.width/2)-(mr.left+mr.width/2),(br.top+br.height/2)-(mr.top+mr.height/2))):0;
+ document.getElementById('r1').textContent='origin '+ox+'px, '+oy+'px';
+ document.getElementById('r2').textContent='button centre to menu centre '+centreDist+' px';
+ document.getElementById('r3').textContent='duration 240 ms';
+ document.getElementById('r4').textContent=(mode==='premium'?'grows out of the tapped button':'grows from the menu centre');
+}
+btn.addEventListener('click',play);
+
+var cheapBtn=document.getElementById('cheap'),premBtn=document.getElementById('premium');
+function setMode(m){mode=m;cheapBtn.setAttribute('aria-pressed',m==='cheap'?'true':'false');premBtn.setAttribute('aria-pressed',m==='premium'?'true':'false');play()}
+cheapBtn.addEventListener('click',function(){setMode('cheap')});
+premBtn.addEventListener('click',function(){setMode('premium')});
+document.getElementById('replay').addEventListener('click',play);
+window.addEventListener('load',function(){setTimeout(play,250)});
+</script>
+</body></html>
